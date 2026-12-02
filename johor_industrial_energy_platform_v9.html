@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Johor Industrial Renewable Energy Adoption Platform | V9 Enhanced Decision Support</title>
+<style>
+:root{--navy:#10243a;--blue:#176b87;--teal:#20a486;--mint:#e9f7f3;--bg:#f3f6fa;--ink:#172b3a;--muted:#667788;--line:#e2e9ef;--white:#fff;--gold:#e5a93d;--red:#d9534f;--shadow:0 12px 32px rgba(16,36,58,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+.sidebar{background:var(--navy);color:#fff;padding:26px 18px;display:flex;flex-direction:column;gap:26px}.brand{display:flex;gap:12px;align-items:center}.brandmark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#29b69a,#4ca2c8);display:grid;place-items:center;font-weight:900;font-size:19px}.brand h1{font-size:14px;line-height:1.25;margin:0}.brand small{color:#a9c2d1;font-size:11px}.nav{display:grid;gap:7px}.nav button{background:transparent;color:#c9d8e2;border:0;text-align:left;padding:12px;border-radius:10px;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:#1c3b55;color:white}.nav .ico{width:22px;text-align:center}.side-note{margin-top:auto;background:#1a3851;border:1px solid #2a4c64;border-radius:13px;padding:14px;color:#c5d5df;font-size:12px}
+main{padding:28px 34px;max-width:1500px;width:100%;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}.eyebrow{color:var(--teal);font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.topbar h2{margin:3px 0 0;font-size:25px;color:var(--navy)}.lang{display:flex;gap:4px;background:#e8eef3;padding:4px;border-radius:11px}.lang button{border:0;background:transparent;padding:7px 11px;border-radius:8px;color:var(--muted);font-weight:700;font-size:12px}.lang button.active{background:white;color:var(--navy);box-shadow:0 2px 8px #10243a12}
+.hero{background:linear-gradient(115deg,#10243a,#176b87 70%,#20a486);border-radius:20px;color:white;padding:28px 30px;display:grid;grid-template-columns:1.5fr 1fr;gap:20px;box-shadow:var(--shadow);overflow:hidden;position:relative}.hero:after{content:"";position:absolute;width:290px;height:290px;border:1px solid #ffffff26;border-radius:50%;right:-80px;top:-110px;box-shadow:0 0 0 35px #ffffff09,0 0 0 70px #ffffff08}.hero h3{font-size:26px;line-height:1.2;margin:9px 0}.hero p{color:#d8e9ef;max-width:650px;margin:0 0 18px}.hero .pill{display:inline-block;background:#ffffff1d;border:1px solid #ffffff35;border-radius:30px;padding:5px 10px;font-size:11px;font-weight:700}.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:center;z-index:1}.hero-stat{background:#ffffff14;border:1px solid #ffffff26;border-radius:13px;padding:13px}.hero-stat b{display:block;font-size:23px}.hero-stat span{font-size:11px;color:#d8e9ef}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:27px 0 13px;gap:15px}.section-head h3{margin:0;color:var(--navy);font-size:18px}.section-head p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.metric,.panel,.module-card{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 18px #10243a06}.metric{padding:17px}.metric .label{color:var(--muted);font-size:12px}.metric strong{display:block;font-size:25px;color:var(--navy);margin:7px 0 3px}.metric small{color:var(--teal);font-size:11px}
+.module-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.module-card{padding:18px;display:flex;gap:14px;align-items:flex-start;cursor:pointer;transition:.2s}.module-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#b9d9d5}.module-icon{width:43px;height:43px;border-radius:12px;background:var(--mint);display:grid;place-items:center;font-size:21px;flex:none}.module-card h4{margin:0 0 5px;color:var(--navy)}.module-card p{margin:0;color:var(--muted);font-size:12px}.module-card .go{margin-left:auto;color:var(--teal);font-size:20px}
+.page{display:none}.page.active{display:block}.panel{padding:21px;margin-bottom:15px}.panel h3{margin:0 0 5px;color:var(--navy)}.sub{color:var(--muted);font-size:12px;margin:0 0 17px}.form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.field label{display:block;font-size:12px;font-weight:700;color:#536778;margin-bottom:6px}.field input,.field select{width:100%;border:1px solid #d9e3ea;background:#fbfdff;border-radius:9px;padding:10px 11px;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:var(--teal);box-shadow:0 0 0 3px #20a48618}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px;align-items:center}.btn{border:0;border-radius:9px;padding:10px 15px;background:var(--teal);color:white;font-weight:750}.btn.secondary{background:#eaf1f5;color:var(--navy)}.btn.dark{background:var(--navy)}.results{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:15px}.result{background:#f5faf9;border:1px solid #dcefe9;border-radius:12px;padding:14px}.result span{display:block;color:var(--muted);font-size:11px}.result b{display:block;color:var(--navy);font-size:21px;margin-top:4px}.result small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.result.warn{background:#fff5f5;border-color:#f5c6cb}.result.warn b{color:#a93226}.note{padding:12px 14px;border-radius:10px;background:#fff8e9;border:1px solid #f4e4bd;color:#76551b;font-size:12px;margin-top:14px}.goodnote{background:#eff9f5;border-color:#d2eee3;color:#276653}.warnnote{background:#fdf2f2;border-color:#f5c6cb;color:#8a2a22}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line)}th{color:#647687;font-size:11px;text-transform:uppercase;letter-spacing:.04em}td strong{color:var(--navy)}
+.bar{height:9px;background:#e8eef2;border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#20a486,#48b4bc);border-radius:20px}.bar.gold i{background:linear-gradient(90deg,#e5a93d,#d9822b)}.bar.red i{background:linear-gradient(90deg,#e06d69,#c93b36)}.viz-box{margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fbfdff}.viz-row{margin-bottom:10px}.viz-row:last-child{margin-bottom:0}.viz-head{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px}
+.sync-pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:#237765;background:#edf5f4;padding:6px 10px;border-radius:20px}.muted{color:var(--muted)}.tag{font-size:10px;padding:4px 8px;border-radius:30px;background:#edf5f4;color:#237765;font-weight:800}.tag.warn{background:#fff4dc;color:#8b5a00}.good{border-left:4px solid var(--teal)}.warn{border-left:4px solid var(--gold)}#policy a{color:var(--blue);font-weight:700}#policy ul{padding-left:22px;line-height:1.9}#policy .checkrow{margin:8px 0}.footer{color:#8493a0;font-size:11px;text-align:center;margin:25px 0 5px}.report-head{display:flex;justify-content:space-between;gap:10px;align-items:center}
+
+.scan-panel{margin-top:16px;padding:15px;border:1px dashed #9fc9c0;background:#f5fbf9;border-radius:13px}
+.scan-panel p{margin:4px 0 10px;color:var(--muted);font-size:12px}
+.scan-controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.scan-controls input{max-width:100%;font-size:12px}
+.scan-status{font-size:12px;color:#536778;margin-top:9px}
+.scan-preview{margin-top:8px;font-size:12px;color:var(--navy);white-space:pre-wrap;overflow-wrap:anywhere}
+button:focus-visible,.module-card:focus-visible,.metric:focus-visible{outline:3px solid #e5a93d;outline-offset:2px}
+.module-card[role=button],.metric[role=button]{cursor:pointer}
+@media(max-width:600px){.scan-controls{align-items:stretch}.scan-controls input{width:100%}.scan-controls button{flex:1}}
+\n
+.quick-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-10px 0 18px}
+.tool-btn{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:9px;padding:8px 11px;font-size:12px;font-weight:750}
+.tool-btn:hover{border-color:var(--teal);background:#f3faf8}
+.tool-btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+.save-status{font-size:11px;color:var(--muted);margin-left:auto}
+.field input,.field select{min-height:42px}
+.field input[type=number]{font-variant-numeric:tabular-nums}
+button:disabled{opacity:.55;cursor:not-allowed}
+.metric[role=button]:hover{border-color:#9fc9c0;transform:translateY(-1px)}
+.module-card:active,.tool-btn:active,.btn:active{transform:translateY(1px)}
+.scan-preview{max-height:180px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px}
+@media(max-width:900px){.quick-tools{margin:0 0 15px}.save-status{width:100%;margin-left:0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+\n@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{padding:13px 15px;gap:12px}.brand{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;font-size:12px;padding:9px}.side-note{display:none}main{padding:19px}.hero{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.topbar{align-items:flex-start;flex-direction:column}.module-grid,.form-grid{grid-template-columns:1fr}.results{grid-template-columns:1fr 1fr}.hero h3{font-size:22px}.cards{gap:9px}.metric{padding:13px}.metric strong{font-size:21px}}
+@media print{.sidebar,.topbar,.actions,.lang{display:none!important}.app{display:block}main{padding:0}.page{display:block!important}.panel,.metric{box-shadow:none;break-inside:avoid}.hero{print-color-adjust:exact}.tag.warn{background:#fff4dc;color:#8b5a00}.good{border-left:4px solid var(--teal)}.warn{border-left:4px solid var(--gold)}#policy a{color:var(--blue);font-weight:700}#policy ul{padding-left:22px;line-height:1.9}#policy .checkrow{margin:8px 0}.footer{display:none}}
+
+/* V5 expanded industrial platform */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.chart-bars{display:flex;align-items:end;gap:5px;height:170px;padding:12px 8px 25px;border:1px solid var(--line);border-radius:12px;background:#fbfdff;overflow:hidden}.chart-bars .col{flex:1;min-width:8px;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:5px}.chart-bars i{display:block;width:100%;max-width:28px;background:linear-gradient(180deg,#20a486,#176b87);border-radius:5px 5px 2px 2px;min-height:2px}.chart-bars small{font-size:9px;color:var(--muted)}.module-grid.expanded{grid-template-columns:repeat(4,1fr)}.section-kicker{font-size:10px;color:var(--teal);font-weight:800;letter-spacing:.1em}.status-line{font-size:12px;color:var(--muted);margin-top:8px}.file-drop{border:1px dashed #9fc9c0;border-radius:12px;padding:14px;background:#f5fbf9}.checklist{display:grid;gap:9px}.checkrow{display:flex;gap:9px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fbfdff;font-size:13px}.checkrow input{margin-top:3px}.checkrow span{flex:1}
+@media(max-width:1100px){.module-grid.expanded{grid-template-columns:repeat(2,1fr)}.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.module-grid.expanded{grid-template-columns:1fr}.kpi-grid{grid-template-columns:1fr 1fr}.chart-bars{height:135px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="brandmark">J</div><div><h1>JOHOR ENERGY<br>INTELLIGENCE</h1><small>INDUSTRIAL DECISION PLATFORM</small></div></div>
+ <nav class="nav">
+  <button class="active" data-page="overview"><span class="ico">▦</span><span data-i="navOverview">Overview</span></button>
+  <button data-page="matcher"><span class="ico">⚡</span><span data-i="navMatcher">Energy Matcher</span></button>
+  <button data-page="building"><span class="ico">▥</span><span data-i="navBuilding">Building Assessment</span></button>
+  <button data-page="roi"><span class="ico">↗</span><span data-i="navRoi">ROI Recalculator</span></button>
+  <button data-page="finance"><span class="ico">▤</span><span data-i="navFinance">Financing Simulator</span></button>
+  <button data-page="zone"><span class="ico">⌖</span><span data-i="navZone">Zone Readiness</span></button>
+  <button data-page="policy"><span class="ico">▣</span><span>Policy & Eligibility / 政策与资格</span></button>
+  <button data-page="audit"><span class="ico">▤</span><span data-i="navAudit">Energy Audit</span></button>
+  <button data-page="carbon"><span class="ico">♻</span><span data-i="navCarbon">Carbon & ESG</span></button>
+  <button data-page="monitor"><span class="ico">⌁</span><span data-i="navMonitor">Smart Monitoring</span></button>
+  <button data-page="action"><span class="ico">✓</span><span data-i="navAction">Action Plan</span></button>
+  <button data-page="report"><span class="ico">▧</span><span data-i="navReport">Project Report</span></button>
+ </nav>
+ <div class="side-note"><b data-i="demoMode">Demo mode</b><br><span data-i="sideNote">All company, financing and grid figures are illustrative assumptions, not live institutional data.</span></div>
+</aside>
+<main>
+ <header class="topbar">
+  <div><div class="eyebrow" data-i="eyebrow">JOHOR · INDUSTRIAL ENERGY TRANSITION</div><h2 data-i="pageTitle">Energy Intelligence Dashboard</h2></div>
+  <div class="lang" aria-label="Language"><button class="active" data-lang="en">EN</button><button data-lang="zh">中文</button><button data-lang="ms">BM</button></div>
+ </header>
+ <div class="quick-tools" role="toolbar" aria-label="Data tools">
+  <button type="button" class="tool-btn primary" id="saveProfileBtn">↧ <span data-i="saveProfile">Save profile</span></button>
+  <button type="button" class="tool-btn" id="exportDataBtn">⇩ <span data-i="exportData">Export data</span></button>
+  <button type="button" class="tool-btn" id="importDataBtn">⇧ <span data-i="importData">Import data</span></button>
+  <button type="button" class="tool-btn" id="sampleDataBtn">✦ <span data-i="sampleData">Load sample</span></button>
+  <input id="importDataFile" type="file" accept="application/json,.json" hidden>
+  <span id="saveStatus" class="save-status" aria-live="polite">Local demo workspace</span>
+ </div>
+
+ <section class="page active" id="overview">
+  <div class="hero">
+   <div><span class="pill" data-i="heroPill">SIMULATION-BASED DECISION SUPPORT</span><h3 data-i="heroTitle">Make smarter energy decisions for Johor industry.</h3><p data-i="heroText">Compare renewable energy pathways, test financial assumptions and screen industrial project readiness in one integrated workspace.</p><button class="btn" onclick="go('matcher')" data-i="startBtn">Start assessment →</button></div>
+   <div class="hero-stats"><div class="hero-stat"><b>09</b><span data-i="modules">Integrated modules</span></div><div class="hero-stat"><b>03</b><span data-i="languages">Interface languages</span></div><div class="hero-stat"><b>100%</b><span data-i="editable">Editable assumptions</span></div><div class="hero-stat"><b>0</b><span data-i="apis">Live third-party APIs</span></div></div>
+  </div>
+  <div class="section-head"><div><h3 data-i="snapshot">Active company profile</h3><p data-i="snapshotSub">Updates dynamically as you adjust assumptions across modules</p></div><span class="tag" data-i="simulated">SIMULATED DATA</span></div>
+  <div class="cards">
+   <div class="metric"><div class="label" data-i="monthlyUsage">Monthly electricity use</div><strong id="ovUsage">80,000 kWh</strong><small id="ovTariff">Avg. RM 0.50 / kWh</small></div>
+   <div class="metric"><div class="label" data-i="monthlyBill">Monthly electricity bill</div><strong id="ovBill">RM 40,000</strong><small id="ovIndustry">Electronics</small></div>
+   <div class="metric"><div class="label" data-i="operating">Operating hours</div><strong id="ovHours">16 h/day</strong><small id="ovRoof">2,000 m² roof</small></div>
+   <div class="metric"><div class="label" data-i="budget">Project budget</div><strong id="ovBudget">RM 300,000</strong><small id="ovLocation">Pasir Gudang</small></div>
+  </div>
+  <div class="section-head"><div><h3 data-i="modulesTitle">Explore the four core modules</h3><p data-i="modulesSub">Select a module to enter assumptions and view calculated results</p></div></div>
+  <div class="module-grid">
+   <div class="module-card" onclick="go('matcher')"><div class="module-icon">⚡</div><div><h4 data-i="card1Title">Industrial Load & Multi-Energy Matcher</h4><p data-i="card1Text">Compare Solar PV, Solar + BESS and Biomass based on business needs.</p></div><span class="go">→</span></div>
+   <div class="module-card" onclick="go('building')"><div class="module-icon">▥</div><div><h4 data-i="card9Title">Building-Level Solar Suitability Assessment</h4><p data-i="card9Text">Assess warehouse, office and production buildings separately before recommending solar PV.</p></div><span class="go">→</span></div>
+   <div class="module-card" onclick="go('roi')"><div class="module-icon">↗</div><div><h4 data-i="card2Title">Policy-Adaptive ROI Recalculator</h4><p data-i="card2Text">Recalculate payback and returns when tariff or incentive assumptions change.</p></div><span class="go">→</span></div>
+   <div class="module-card" onclick="go('finance')"><div class="module-icon">▤</div><div><h4 data-i="card3Title">Financing-First Commitment Simulator</h4><p data-i="card3Text">Compare hypothetical financing instalments with estimated energy savings.</p></div><span class="go">→</span></div>
+   <div class="module-card" onclick="go('zone')"><div class="module-icon">⌖</div><div><h4 data-i="card4Title">Johor Industrial Zone Readiness Estimator</h4><p data-i="card4Text">Screen site and project readiness using declared and simulated factors.</p></div><span class="go">→</span></div>
+   <div class="module-card" onclick="go('audit')"><div class="module-icon">▤</div><div><h4 data-i="card5Title">Industrial Energy Audit</h4><p data-i="card5Text">Review energy intensity, load factor and efficiency opportunities.</p></div><span class="go">→</span></div>
+   <div class="module-card" onclick="go('carbon')"><div class="module-icon">♻</div><div><h4 data-i="card6Title">Carbon & ESG Tracker</h4><p data-i="card6Text">Estimate operational electricity emissions and reduction scenarios.</p></div><span class="go">→</span></div>
+   <div class="module-card" onclick="go('monitor')"><div class="module-icon">⌁</div><div><h4 data-i="card7Title">Smart Energy Monitoring</h4><p data-i="card7Text">Import meter data, inspect load patterns and build a simple forecast.</p></div><span class="go">→</span></div>
+   <div class="module-card" onclick="go('action')"><div class="module-icon">✓</div><div><h4 data-i="card8Title">Action Plan & Reporting</h4><p data-i="card8Text">Turn analysis into prioritized next steps and a project checklist.</p></div><span class="go">→</span></div>
+  </div>
+  <div class="note" data-i="disclaimer">Important: This is an educational competition prototype. Results are indicative only and are not engineering, financial, tax, grid-connection or investment advice.</div>
+ </section>
+
+ <section class="page" id="matcher">
+  <div class="section-head"><div><h3 data-i="m1Title">Industrial Load & Multi-Energy Matcher</h3><p data-i="m1Sub">Estimate energy pathways from a simplified industrial profile.</p></div><span class="tag">MODULE 01</span></div>
+  <div class="panel"><h3 data-i="inputs">Company inputs</h3><p class="sub" data-i="m1Hint">Changes automatically sync baseline figures to ROI, Financing, Zone and Report modules.</p>
+   <div class="form-grid">
+    <div class="field"><label data-i="industry">Industry type</label><select id="industry" onchange="syncFromMatcher()"><option value="Electronics">Electronics</option><option value="Food processing">Food processing</option><option value="Metal fabrication">Metal fabrication</option><option value="Chemical manufacturing">Chemical manufacturing</option><option value="Logistics / warehousing">Logistics / warehousing</option></select></div>
+    <div class="field"><label data-i="kwh">Monthly electricity use (kWh)</label><input id="usage" type="number" min="1" value="80000" oninput="syncFromMatcher()"></div>
+    <div class="field"><label data-i="bill">Monthly electricity bill (RM)</label><input id="bill" type="number" min="0" value="40000" oninput="syncFromMatcher()"></div>
+    <div class="field"><label data-i="hours">Operating hours per day</label><input id="hours" type="number" min="1" max="24" value="16" oninput="syncFromMatcher()"></div>
+    <div class="field"><label data-i="roof">Usable rooftop area (m²)</label><input id="roof" type="number" min="0" value="2000" oninput="syncFromMatcher()"></div>
+    <div class="field"><label data-i="budgetField">Project budget (RM)</label><input id="budgetInput" type="number" min="0" value="300000" oninput="syncFromMatcher()"></div>
+   </div>
+   <div class="actions">
+    <button class="btn" onclick="syncFromMatcher()" data-i="calculate">Calculate & sync</button>
+    <button class="btn secondary" onclick="resetAll()" data-i="resetAllBtn">Reset all defaults</button>
+    <span class="sync-pill">⇄ <span data-i="autoSyncTag">Auto-synced across all modules</span></span>
+   </div>
+   <div class="scan-panel">
+    <strong>📷 Scan electricity bill</strong>
+    <p>Upload a clear JPG, PNG or WEBP bill image. OCR suggests the kWh and bill amount; check and edit before applying.</p>
+    <div class="scan-controls"><input id="billScanFile" type="file" accept="image/png,image/jpeg,image/webp"><button class="btn dark" type="button" id="scanBillBtn">Scan bill</button><button class="btn secondary" type="button" id="clearScanBtn">Clear</button></div>
+    <div id="scanStatus" class="scan-status" aria-live="polite">You can also enter all values manually above.</div>
+    <div id="scanPreview" class="scan-preview"></div>
+   </div>
+  </div>
+  <div class="panel" id="industrialSolarCalc">
+   <div class="section-head"><div><h3 data-i="solarCalcTitle">Industrial Solar Savings Calculator</h3><p class="sub" data-i="solarCalcSub">Estimate self-consumption, export, savings and project payback using your factory load profile.</p></div><span class="tag">INDUSTRIAL SOLAR</span></div>
+   <div class="form-grid">
+    <div class="field"><label data-i="dayUseLabel">Daytime electricity use (8am–5pm, % of total)</label><input id="daytimeShare" type="range" min="0" max="100" value="60" oninput="document.getElementById('daytimeShareOut').textContent=this.value+'%';calculateIndustrialSolar()"><strong id="daytimeShareOut">60%</strong><small data-i="dayUseHint">Estimate the share of monthly electricity consumed during daylight hours.</small></div>
+    <div class="field"><label data-i="systemSizeLabel">Solar system size (kWp)</label><select id="solarPreset" onchange="setSolarPreset()"><option value="30">30 kWp</option><option value="50" selected>50 kWp</option><option value="100">100 kWp</option><option value="200">200 kWp</option><option value="custom">Custom size</option></select><input id="solarCustomSize" type="number" min="1" value="50" style="margin-top:8px" oninput="calculateIndustrialSolar()"><small data-i="systemSizeHint">System size is capped by the usable rooftop estimate and must be confirmed by a site layout.</small></div>
+    <div class="field"><label data-i="solarCostLabel">Installed cost assumption (RM/kWp)</label><input id="solarCostPerKw" type="number" min="0" value="3500" oninput="calculateIndustrialSolar()"></div>
+    <div class="field"><label data-i="exportRateLabel">Export credit assumption (RM/kWh)</label><input id="exportRate" type="number" min="0" step="0.01" value="0.10" oninput="calculateIndustrialSolar()"></div>
+    <div class="field"><label data-i="sunHoursLabel">Peak sun hours (hours/day)</label><input id="solarSunHours" type="number" min="0" max="8" step="0.1" value="4" oninput="calculateIndustrialSolar()"></div>
+    <div class="field"><label data-i="prLabel">System performance ratio</label><input id="solarPR" type="number" min="0" max="1" step="0.01" value="0.78" oninput="calculateIndustrialSolar()"></div>
+    <div class="field"><label data-i="batteryLabel">Battery storage</label><select id="batteryEnabled" onchange="toggleBatteryFields();calculateIndustrialSolar()"><option value="no" data-i="batteryOff">Off</option><option value="yes" data-i="batteryOn">Include battery</option></select></div>
+    <div class="field" id="batteryCapacityField"><label data-i="batteryCapacityLabel">Battery capacity (kWh)</label><input id="batteryCapacity" type="number" min="0" value="100" oninput="calculateIndustrialSolar()"><small data-i="batteryHint">Illustrative usable energy capacity; final design requires a load and dispatch study.</small></div>
+    <div class="field" id="batteryCostField"><label data-i="batteryCostLabel">Battery installed cost assumption (RM/kWh)</label><input id="batteryCostPerKwh" type="number" min="0" value="1800" oninput="calculateIndustrialSolar()"><small data-i="batteryCostHint">Illustrative cost assumption; obtain a supplier quotation for project evaluation.</small></div>
+    <div class="field"><label data-i="financeMethodLabel">Financing method</label><select id="solarFinanceMethod" onchange="toggleBatteryFields();calculateIndustrialSolar()"><option value="cash" data-i="cashMethod">Cash purchase</option><option value="loan" data-i="greenLoanMethod">Illustrative green loan</option><option value="lease" data-i="leaseMethod">Illustrative lease / PPA</option></select></div>
+    <div class="field" id="solarLoanRateField"><label data-i="loanRateLabel">Annual loan interest (%)</label><input id="solarLoanRate" type="number" min="0" step="0.1" value="4.5" oninput="calculateIndustrialSolar()"></div>
+    <div class="field" id="solarLoanTermField"><label data-i="loanTermLabel">Loan term (years)</label><input id="solarLoanTerm" type="number" min="1" max="25" value="10" oninput="calculateIndustrialSolar()"></div>
+    <div class="field"><label data-i="solarOandMLabel">Annual operation & maintenance (RM)</label><input id="solarOM" type="number" min="0" value="2000" oninput="calculateIndustrialSolar()"></div>
+    <div class="field" id="leaseShareField"><label data-i="leaseShareLabel">Illustrative lease / PPA payment (% of monthly benefit)</label><input id="leaseShare" type="number" min="0" max="100" value="85" oninput="calculateIndustrialSolar()"><small data-i="leaseShareHint">Editable demo assumption only; actual PPA terms require a supplier quotation.</small></div>
+   </div>
+   <div class="actions"><button class="btn" type="button" onclick="calculateIndustrialSolar()" data-i="runSolarCalc">Calculate solar estimate</button><button class="btn secondary" type="button" onclick="resetIndustrialSolar()" data-i="resetSolarCalc">Reset calculator</button></div>
+   <div class="note" data-i="solarCalcAssumption">Illustrative industrial screening model. Export credit, tariff treatment, system cost, incentives and financing must be verified for the applicable Malaysian programme and customer category. No rebate is automatically deducted.</div>
+  </div>
+  <div class="panel"><h3 data-i="solarEstimateTitle">Your Industrial Solar Estimate</h3><div class="results" id="industrialSolarResults"></div><div class="viz-box" id="industrialSolarViz"></div><div class="note" id="industrialSolarNote"></div></div>
+  <div class="panel"><h3 data-i="scenarioTitle">Solar scenario comparison</h3><p class="sub" data-i="scenarioSub">Compare the same PV system with and without battery storage. This is a simplified monthly energy balance, not an interval dispatch simulation.</p><div class="table-wrap"><table><thead><tr><th data-i="scenarioCol">Scenario</th><th data-i="selfCol">Self-consumed</th><th data-i="exportCol">Exported</th><th data-i="benefitCol">Monthly benefit</th><th data-i="scenarioCostCol">Estimated cost</th><th data-i="paybackCol">Simple payback</th></tr></thead><tbody id="solarScenarioRows"></tbody></table></div><div class="note" data-i="scenarioNote">The battery scenario uses the entered usable battery capacity and an illustrative 90% discharge/usable-energy factor. It does not model battery power limits, hourly load curves, degradation or replacement.</div></div>
+  <div class="panel"><h3 data-i="comparison">Pathway comparison</h3><p class="sub" data-i="m1ResultsSub">Illustrative screening estimates; actual output requires site-specific engineering and resource data.</p>
+   <div class="table-wrap"><table><thead><tr><th data-i="pathway">Pathway</th><th data-i="estimatedGen">Estimated generation</th><th data-i="fit">Screening note</th></tr></thead><tbody id="energyRows"></tbody></table></div>
+   <div class="results" id="matcherResults"></div>
+   <div id="industryInsight" class="note goodnote"></div>
+   <div class="note" data-i="m1Note">Biomass is only a plausible option where a sustainable, permitted and reliable feedstock supply exists. BESS output depends on usable capacity, power rating and round-trip efficiency.</div>
+  </div>
+ </section>
+
+ <section class="page" id="roi">
+  <div class="section-head"><div><h3 data-i="m2Title">Policy-Adaptive ROI Recalculator</h3><p data-i="m2Sub">Test how changes in project assumptions affect financial indicators.</p></div><span class="tag">MODULE 02</span></div>
+  <div class="panel"><h3 data-i="inputs">Project assumptions</h3><p class="sub" data-i="m2Hint">Baseline cost and annual savings sync from Energy Matcher, and can be freely overridden below.</p>
+   <div class="form-grid">
+    <div class="field"><label data-i="installCost">Installation cost (RM)</label><input id="install" type="number" value="300000" min="1" oninput="calculateROI()"></div>
+    <div class="field"><label data-i="annualSavings">Base annual electricity savings (RM)</label><input id="annualSave" type="number" value="149760" min="0" oninput="calculateROI()"></div>
+    <div class="field"><label data-i="maintenance">Annual maintenance (RM)</label><input id="maint" type="number" value="6000" min="0" oninput="calculateROI()"></div>
+    <div class="field"><label data-i="incentive">Illustrative eligible incentive (RM)</label><input id="incentive" type="number" value="0" min="0" oninput="calculateROI()"></div>
+    <div class="field"><label data-i="tariffChange">Tariff scenario change (%)</label><input id="tariffChange" type="number" value="0" step="1" oninput="calculateROI()"></div>
+    <div class="field"><label data-i="lifetime">Project evaluation period (years)</label><input id="lifetime" type="number" value="20" min="1" max="40" oninput="calculateROI()"></div>
+    <div class="field"><label data-i="discount">Discount rate (%)</label><input id="discount" type="number" value="6" min="0" step=".5" oninput="calculateROI()"></div>
+   </div><div class="actions"><button class="btn" onclick="calculateROI()" data-i="recalculate">Recalculate ROI</button><button class="btn secondary" onclick="resetROI()" data-i="reset">Reset</button></div>
+  </div>
+  <div class="panel"><h3 data-i="financialResults">Financial results</h3>
+   <div class="results" id="roiResults"></div>
+   <div class="viz-box" id="roiViz"></div>
+   <div class="note" data-i="roiNote">Simple payback and simplified NPV exclude financing, degradation, tax treatment, replacement costs, inflation and other project-specific cash flows. Incentive input must only be used after eligibility is independently verified.</div>
+  </div>
+ </section>
+
+ <section class="page" id="finance">
+  <div class="section-head"><div><h3 data-i="m3Title">Financing-First Commitment Simulator</h3><p data-i="m3Sub">Compare a hypothetical fixed-rate instalment with estimated monthly savings.</p></div><span class="tag">MODULE 03</span></div>
+  <div class="panel"><h3 data-i="financeInputs">Financing assumptions</h3><p class="sub" data-i="m3Hint">No bank offers are connected. Choose a scenario for demonstration only.</p>
+   <div class="form-grid">
+    <div class="field"><label data-i="provider">Scenario label</label><select id="bank" onchange="calculateFinance()"><option>Illustrative Plan A</option><option>Illustrative Plan B</option><option>Illustrative Plan C</option></select></div>
+    <div class="field"><label data-i="projectCost">Project cost (RM)</label><input id="projectCost" type="number" value="300000" min="1" oninput="calculateFinance()"></div>
+    <div class="field"><label data-i="down">Down payment (RM)</label><input id="down" type="number" value="30000" min="0" oninput="calculateFinance()"></div>
+    <div class="field"><label data-i="rate">Annual interest rate (%)</label><input id="rate" type="number" value="5" min="0" step=".1" oninput="calculateFinance()"></div>
+    <div class="field"><label data-i="term">Financing period (years)</label><input id="term" type="number" value="7" min="1" max="30" oninput="calculateFinance()"></div>
+    <div class="field"><label data-i="savings">Monthly energy savings (RM)</label><input id="monthlySavings" type="number" value="12480" min="0" oninput="calculateFinance()"></div>
+    <div class="field"><label data-i="monthlyMaint">Monthly maintenance (RM)</label><input id="monthlyMaint" type="number" value="500" min="0" oninput="calculateFinance()"></div>
+   </div><div class="actions"><button class="btn" onclick="calculateFinance()" data-i="simulate">Run financing simulation</button><button class="btn secondary" onclick="resetFinance()" data-i="reset">Reset</button></div>
+  </div>
+  <div class="panel"><h3 data-i="financeResults">Financing comparison</h3>
+   <div class="results" id="financeResultsBox"></div>
+   <div class="viz-box" id="financeViz"></div>
+   <div id="financeAlert"></div>
+   <div class="note" data-i="financeNote">Uses a standard monthly amortisation formula for a hypothetical fixed-rate loan. Actual bank products may use different rates, fees, structures and eligibility requirements.</div>
+  </div>
+ </section>
+
+ <section class="page" id="zone">
+  <div class="section-head"><div><h3 data-i="m4Title">Johor Industrial Zone Readiness Estimator</h3><p data-i="m4Sub">A preliminary site-screening score based on transparent, user-selected assumptions.</p></div><span class="tag">MODULE 04</span></div>
+  <div class="panel"><h3 data-i="zoneInputs">Location and site profile</h3><p class="sub" data-i="m4Hint">The infrastructure score is a demo input, not a verified grid-capacity statement.</p>
+   <div class="form-grid">
+    <div class="field"><label data-i="location">Industrial location</label><select id="location" onchange="calculateZone()"><option>Pasir Gudang</option><option>Senai</option><option>Kulai / Sedenak</option><option>Pengerang</option><option>Other Johor location</option></select></div>
+    <div class="field"><label data-i="siteArea">Usable site / rooftop area (m²)</label><input id="siteArea" type="number" value="2000" min="0" oninput="calculateZone()"></div>
+    <div class="field"><label data-i="demandLevel">Energy demand level</label><select id="demandLevel" onchange="calculateZone()"><option value="90">High</option><option value="70" selected>Medium</option><option value="45">Low</option></select></div>
+    <div class="field"><label data-i="siteSuit">Site suitability (0–100)</label><input id="siteSuit" type="number" value="80" min="0" max="100" oninput="calculateZone()"></div>
+    <div class="field"><label data-i="solarPotential">Solar potential (0–100)</label><input id="solarPotential" type="number" value="75" min="0" max="100" oninput="calculateZone()"></div>
+    <div class="field"><label data-i="infra">Infrastructure information (0–100)</label><input id="infra" type="number" value="50" min="0" max="100" oninput="calculateZone()"></div>
+    <div class="field"><label data-i="financialFit">Financial feasibility (0–100)</label><input id="financialFit" type="number" value="65" min="0" max="100" oninput="calculateZone()"></div>
+   </div><div class="actions"><button class="btn" onclick="calculateZone()" data-i="assess">Assess readiness</button><button class="btn secondary" onclick="resetZone()" data-i="reset">Reset</button></div>
+  </div>
+  <div class="panel"><h3 data-i="zoneResults">Readiness assessment</h3><div class="results" id="zoneResultsBox"></div><div id="zoneBars"></div><div class="note" data-i="zoneNote">The score is a team-designed screening indicator, not an official Johor, government, utility or grid-connection rating. Verify local grid conditions and regulatory requirements (such as SEDA Malaysia guidelines) with licensed professionals.</div></div>
+ </section>
+
+ <section class="page" id="audit">
+  <div class="section-head"><div><h3 data-i="auditTitle">Industrial Energy Audit</h3><p data-i="auditSub">A first-pass diagnostic using the company's declared electricity profile.</p></div><span class="tag">MODULE 05</span></div>
+  <div class="panel"><h3 data-i="auditInputs">Audit assumptions</h3><div class="form-grid">
+   <div class="field"><label data-i="peakLoad">Peak demand (kW)</label><input id="peakLoad" type="number" min="0" value="250" oninput="calculateAudit()"></div>
+   <div class="field"><label data-i="production">Monthly production (units)</label><input id="production" type="number" min="0" value="10000" oninput="calculateAudit()"></div>
+   <div class="field"><label data-i="targetSaving">Efficiency opportunity (%)</label><input id="targetSaving" type="number" min="0" max="40" value="8" oninput="calculateAudit()"></div>
+  </div><div class="actions"><button class="btn" onclick="calculateAudit()" data-i="runAudit">Run energy audit</button></div></div>
+  <div class="panel"><h3 data-i="auditResults">Diagnostic indicators</h3><div class="results" id="auditResultsBox"></div><div class="note" data-i="auditDisclaimer">Screening only. A formal audit requires interval meter data, equipment inventory, operating schedules and on-site verification.</div></div>
+ </section>
+
+ <section class="page" id="carbon">
+  <div class="section-head"><div><h3 data-i="carbonTitle">Carbon & ESG Tracker</h3><p data-i="carbonSub">Estimate Scope 2 location-based emissions from purchased electricity.</p></div><span class="tag">MODULE 06</span></div>
+  <div class="panel"><h3 data-i="carbonInputs">Emission assumptions</h3><div class="form-grid">
+   <div class="field"><label data-i="gridFactor">Grid emission factor (kg CO₂e/kWh)</label><input id="gridFactor" type="number" min="0" step="0.001" value="0.55" oninput="calculateCarbon()"></div>
+   <div class="field"><label data-i="reductionTarget">Reduction target (%)</label><input id="reductionTarget" type="number" min="0" max="100" value="20" oninput="calculateCarbon()"></div>
+   <div class="field"><label data-i="renewableShare">Renewable electricity share (%)</label><input id="renewableShare" type="number" min="0" max="100" value="0" oninput="calculateCarbon()"></div>
+  </div><div class="actions"><button class="btn" onclick="calculateCarbon()" data-i="calculateCarbon">Calculate carbon baseline</button></div></div>
+  <div class="panel"><h3 data-i="carbonResults">Estimated emissions</h3><div class="results" id="carbonResultsBox"></div><div id="carbonBars"></div><div class="note" data-i="carbonDisclaimer">The emission factor is an editable illustrative placeholder, not a verified current Malaysia grid factor. Replace it with the applicable official factor and reporting boundary before disclosure. This simplified estimate covers purchased electricity only.</div></div>
+ </section>
+
+ <section class="page" id="monitor">
+  <div class="section-head"><div><h3 data-i="monitorTitle">Smart Energy Monitoring</h3><p data-i="monitorSub">Import interval meter readings or run a transparent synthetic load profile.</p></div><span class="tag">MODULE 07</span></div>
+  <div class="panel"><h3 data-i="meterData">Meter data</h3><div class="file-drop"><p data-i="csvHint">Upload CSV with a kWh column. A timestamp column is optional. Example: timestamp,kWh</p><div class="scan-controls"><input id="meterCsv" type="file" accept=".csv,text/csv"><button class="btn dark" id="loadCsvBtn" type="button" data-i="importCsv">Import CSV</button><button class="btn secondary" type="button" onclick="loadSyntheticLoad()" data-i="syntheticLoad">Load simulated 24-hour profile</button></div><div id="meterStatus" class="status-line" aria-live="polite">No interval file loaded.</div></div></div>
+  <div class="panel"><h3 data-i="loadPattern">Load pattern</h3><div class="results" id="monitorResults"></div><div id="loadChart" class="chart-bars" aria-label="Electricity load profile chart"></div><div class="note" data-i="monitorDisclaimer">Synthetic profile and forecast are demonstration calculations, not live telemetry or a machine-learning prediction. CSV data is processed in this browser only.</div></div>
+ </section>
+
+ <section class="page" id="building">
+  <div class="section-head"><div><h3 data-i="buildingTitle">Building-Level Solar Suitability Assessment</h3><p data-i="buildingSub">Assess each building separately. One industrial site may have different suitability outcomes across its warehouse, office and production areas.</p></div><span class="tag">MODULE 09</span></div>
+  <div class="panel"><h3 data-i="buildingInputs">Building safety and technical screening</h3><p class="sub" data-i="buildingHint">Edit the preliminary conditions for each building, then run the assessment. These inputs are illustrative screening assumptions.</p>
+   <div class="table-wrap"><table><thead><tr><th data-i="buildingCol">Building</th><th>Usable roof area (m²)</th><th data-i="hazardCol">Hazardous-area concern</th><th data-i="roofCol">Roof condition</th><th data-i="fireCol">Fire access</th><th data-i="electricalCol">Electrical review</th><th data-i="shadeCol">Shading</th></tr></thead><tbody>
+    <tr><td><strong data-i="warehouse">Warehouse</strong></td><td><input id="whArea" type="number" min="0" value="5000" style="width:105px" aria-label="wh usable roof area"></td><td><select id="whHazard"><option value="yes" data-i="yesOption">Yes</option><option value="no" data-i="noOption">No</option><option value="unknown" data-i="unknownOption">Unknown</option></select></td><td><select id="whRoof"><option value="pass" data-i="roofPass">Inspected / suitable</option><option value="review" data-i="roofReview">Needs inspection</option><option value="fail" data-i="roofFail">Not suitable</option></select></td><td><select id="whFire"><option value="clear" data-i="clear">Clear</option><option value="blocked" data-i="blocked">Obstructed</option><option value="unknown" data-i="unknownOption">Unknown</option></select></td><td><select id="whElectrical"><option value="compliant" data-i="compliant">Reviewed / compliant</option><option value="review" data-i="needsReview">Needs review</option><option value="unknown" data-i="unknownOption">Unknown</option></select></td><td><select id="whShade"><option value="low" data-i="lowShade">Low</option><option value="high" data-i="highShade">High</option></select></td></tr>
+    <tr><td><strong data-i="office">Office Building</strong></td><td><input id="ofArea" type="number" min="0" value="1000" style="width:105px" aria-label="of usable roof area"></td><td><select id="ofHazard"><option value="no" data-i="noOption">No</option><option value="yes" data-i="yesOption">Yes</option><option value="unknown" data-i="unknownOption">Unknown</option></select></td><td><select id="ofRoof"><option value="pass" data-i="roofPass">Inspected / suitable</option><option value="review" data-i="roofReview">Needs inspection</option><option value="fail" data-i="roofFail">Not suitable</option></select></td><td><select id="ofFire"><option value="clear" data-i="clear">Clear</option><option value="blocked" data-i="blocked">Obstructed</option><option value="unknown" data-i="unknownOption">Unknown</option></select></td><td><select id="ofElectrical"><option value="compliant" data-i="compliant">Reviewed / compliant</option><option value="review" data-i="needsReview">Needs review</option><option value="unknown" data-i="unknownOption">Unknown</option></select></td><td><select id="ofShade"><option value="low" data-i="lowShade">Low</option><option value="high" data-i="highShade">High</option></select></td></tr>
+    <tr><td><strong data-i="productionBuilding">Production Building</strong></td><td><input id="prArea" type="number" min="0" value="3000" style="width:105px" aria-label="pr usable roof area"></td><td><select id="prHazard"><option value="yes" data-i="yesOption">Yes</option><option value="no" data-i="noOption">No</option><option value="unknown" data-i="unknownOption">Unknown</option></select></td><td><select id="prRoof"><option value="review" data-i="roofReview">Needs inspection</option><option value="pass" data-i="roofPass">Inspected / suitable</option><option value="fail" data-i="roofFail">Not suitable</option></select></td><td><select id="prFire"><option value="unknown" data-i="unknownOption">Unknown</option><option value="clear" data-i="clear">Clear</option><option value="blocked" data-i="blocked">Obstructed</option></select></td><td><select id="prElectrical"><option value="review" data-i="needsReview">Needs review</option><option value="compliant" data-i="compliant">Reviewed / compliant</option><option value="unknown" data-i="unknownOption">Unknown</option></select></td><td><select id="prShade"><option value="low" data-i="lowShade">Low</option><option value="high" data-i="highShade">High</option></select></td></tr>
+   </tbody></table></div>
+   <div class="actions"><button class="btn" type="button" onclick="assessBuildingSuitability()" data-i="runBuilding">Run building assessment</button><button class="btn secondary" type="button" onclick="resetBuildingAssessment()" data-i="resetBuilding">Reset example</button></div>
+  </div>
+  <div class="panel"><h3 data-i="buildingResults">Building-level recommendations</h3><div id="buildingResults" class="results"></div><div class="note" data-i="buildingDisclaimer">Preliminary screening only — not a safety certificate or permission to install. Hazardous-area classification, structural capacity, fire protection, electrical design, grid connection and installation methods must be assessed by qualified professionals. A hazardous-area concern does not automatically prohibit solar on every separate building.</div></div>
+ </section>
+
+ <section class="page" id="policy">
+  <div class="section-head"><div><h3>Policy & Eligibility Intelligence / 政策与资格信息</h3><p>政策资料由 Feasibility Group 核实，Solution Group 负责在平台呈现。所有项目须以官方最新文件为准。</p></div><span class="tag">POLICY HUB</span></div>
+  <div class="panel"><h3>Policy research register / 政策研究登记</h3><p class="sub">此处是政策资料管理框架，不代表任何计划已获批准或用户符合资格。请由团队填入核实后的内容。</p>
+   <div class="table-wrap"><table><thead><tr><th>Programme / 计划</th><th>Research status / 状态</th><th>Last verified / 最后核实</th><th>Official source / 官方来源</th></tr></thead><tbody>
+    <tr><td><strong>Solar ATAP</strong><br><small>太阳能自用与并网计划资料</small></td><td><span class="tag warn">Verify current guideline</span></td><td>Pending team verification</td><td><a href="https://www.seda.gov.my/" target="_blank" rel="noopener">SEDA Malaysia</a></td></tr>
+    <tr><td><strong>SELCO / Self-Consumption</strong><br><small>自发自用相关要求</small></td><td><span class="tag warn">Verify current guideline</span></td><td>Pending team verification</td><td><a href="https://www.st.gov.my/" target="_blank" rel="noopener">Energy Commission</a></td></tr>
+    <tr><td><strong>Green financing</strong><br><small>绿色融资与企业资金支持</small></td><td><span class="tag warn">Research required</span></td><td>Pending team verification</td><td><a href="https://www.bnm.gov.my/" target="_blank" rel="noopener">Bank Negara Malaysia</a></td></tr>
+   </tbody></table></div>
+   <div class="note warnnote">重要：以上是官方资料入口，不是资格确认。政策名称、申请窗口、容量限制、奖励金额及申请条件必须由 Feasibility Group 根据现行官方指南逐项核实，并记录文件版本与核实日期。</div>
+  </div>
+  <div class="panel"><h3>Business eligibility checklist / 企业初步资料清单</h3><div class="form-grid">
+   <div class="field"><label>Business type / 企业类型</label><select id="policyBusiness"><option>Commercial</option><option>Industrial</option><option>Manufacturing</option><option>Warehouse / Logistics</option></select></div>
+   <div class="field"><label>Project type / 项目类型</label><select id="policyProject"><option>Rooftop Solar PV</option><option>Solar + Battery Storage</option><option>Self-consumption</option><option>Off-site Renewable Electricity</option></select></div>
+   <div class="field"><label>Estimated system capacity (kWp) / 预计容量</label><input id="policyCapacity" type="number" min="0" value="50"></div>
+   <div class="field"><label>Project location / 项目地点</label><input id="policyLocation" value="Johor, Malaysia"></div>
+  </div>
+  <div class="actions"><button class="btn" onclick="runPolicyChecklist()">Generate document checklist / 生成资料清单</button></div><div id="policyChecklist" class="results"><div class="note">Enter project details and generate a preliminary document checklist. This does not determine programme eligibility.</div></div></div>
+  <div class="panel"><h3>Research handover / 研究交接</h3><div class="checklist"><label class="checkrow"><input type="checkbox"><span>Feasibility Group confirms current official guideline and publication date.</span></label><label class="checkrow"><input type="checkbox"><span>Feasibility Group records eligibility conditions and exclusions.</span></label><label class="checkrow"><input type="checkbox"><span>Solution Group maps verified policy data to the ROI and financing modules.</span></label><label class="checkrow"><input type="checkbox"><span>Technology Group implements update date, source link and version control.</span></label></div></div>
+ </section>
+ <section class="page" id="action">
+  <div class="section-head"><div><h3 data-i="actionTitle">Industrial Energy Transition Action Plan</h3><p data-i="actionSub">A practical sequence from screening to implementation readiness.</p></div><span class="tag">MODULE 08</span></div>
+  <div class="panel"><h3 data-i="recommendedActions">Recommended next steps</h3><div id="actionRecommendations" class="checklist"></div><div class="actions"><button class="btn" type="button" onclick="buildActionPlan()" data-i="refreshActions">Refresh recommendations</button><button class="btn secondary" type="button" onclick="window.print()" data-i="printPlan">Print action plan</button></div></div>
+  <div class="panel"><h3 data-i="projectGate">Project decision gates</h3><div class="table-wrap"><table><thead><tr><th data-i="gate">Gate</th><th data-i="evidence">Evidence required</th><th data-i="owner">Suggested owner</th></tr></thead><tbody id="gateRows"></tbody></table></div><div class="note" data-i="actionDisclaimer">Recommendations are decision-support prompts. Confirm technical feasibility, permits, grid connection, procurement and financing with qualified parties before committing capital.</div></div>
+ </section>
+
+ <section class="page" id="report">
+  <div class="section-head"><div><h3 data-i="reportTitle">Project summary & live demo report</h3><p data-i="reportSub">Reflects your current inputs across all nine modules — ready to print or save as PDF.</p></div><span class="tag" data-i="simulated">SIMULATED DATA</span></div>
+  <div class="panel">
+   <div class="report-head"><div><h3>Johor Industrial Energy Intelligence Platform</h3><p class="sub" data-i="reportDesc">Integrated renewable energy decision-support prototype</p></div><div class="brandmark">J</div></div>
+   <h4 style="margin:14px 0 8px;color:var(--navy);font-size:14px" data-i="repProfileHead">1. Active Company & Site Profile</h4>
+   <div class="results" id="reportStats"></div>
+   <h4 style="margin:18px 0 8px;color:var(--navy);font-size:14px" data-i="repCalcHead">2. Live Calculated Summary Across Modules</h4>
+   <div class="results" id="reportLiveResults"></div>
+   <h4 style="margin:18px 0 8px;color:var(--navy);font-size:14px" data-i="reportModules">3. Module Coverage</h4>
+   <div class="table-wrap"><table><thead><tr><th data-i="module">Module</th><th data-i="purpose">Purpose</th><th data-i="status">Demo status</th></tr></thead><tbody id="reportRows"></tbody></table></div>
+   <div class="note" data-i="reportNote">All sample company information, simulated financing terms, readiness scores and scenario parameters are illustrative. This report is not a formal feasibility study or an offer of finance.</div>
+   <div class="actions"><button class="btn" onclick="window.print()" data-i="print">Print / Save as PDF</button><button class="btn secondary" onclick="go('overview')" data-i="backOverview">Back to overview</button></div>
+  </div>
+ </section>
+ <div class="footer">JOHOR INDUSTRIAL RENEWABLE ENERGY ADOPTION PLATFORM · V9 DEMO · <span data-i="footerText">Illustrative data only — verify official sources before real-world use.</span></div>
+</main>
+</div>
+<script>
+const T={
+en:{
+navOverview:"Overview",navMatcher:"Energy Matcher",navRoi:"ROI Recalculator",navFinance:"Financing Simulator",navZone:"Zone Readiness",navReport:"Project Report",demoMode:"Demo mode",sideNote:"All company, financing and grid figures are illustrative assumptions, not live institutional data.",eyebrow:"JOHOR · INDUSTRIAL ENERGY TRANSITION",pageTitle:"Energy Intelligence Dashboard",heroPill:"SIMULATION-BASED DECISION SUPPORT",heroTitle:"Make smarter energy decisions for Johor industry.",heroText:"Compare renewable energy pathways, test financial assumptions and screen industrial project readiness in one integrated workspace.",startBtn:"Start assessment →",modules:"Integrated modules",languages:"Interface languages",editable:"Editable assumptions",apis:"Live third-party APIs",snapshot:"Active company profile",snapshotSub:"Updates dynamically as you adjust assumptions across modules",simulated:"SIMULATED DATA",monthlyUsage:"Monthly electricity use",monthlyBill:"Monthly electricity bill",operating:"Operating hours",budget:"Project budget",modulesTitle:"Explore the four core modules",modulesSub:"Select a module to enter assumptions and view calculated results",card1Title:"Industrial Load & Multi-Energy Matcher",card1Text:"Compare Solar PV, Solar + BESS and Biomass based on business needs.",card2Title:"Policy-Adaptive ROI Recalculator",card2Text:"Recalculate payback and returns when tariff or incentive assumptions change.",card3Title:"Financing-First Commitment Simulator",card3Text:"Compare hypothetical financing instalments with estimated energy savings.",card4Title:"Johor Industrial Zone Readiness Estimator",card4Text:"Screen site and project readiness using declared and simulated factors.",disclaimer:"Important: This is an educational competition prototype. Results are indicative only and are not engineering, financial, tax, grid-connection or investment advice.",
+m1Title:"Industrial Load & Multi-Energy Matcher",m1Sub:"Estimate energy pathways from a simplified industrial profile.",inputs:"Company inputs",m1Hint:"Changes automatically sync baseline figures to ROI, Financing, Zone and Report modules.",industry:"Industry type",kwh:"Monthly electricity use (kWh)",bill:"Monthly electricity bill (RM)",hours:"Operating hours per day",roof:"Usable rooftop area (m²)",budgetField:"Project budget (RM)",calculate:"Calculate & sync",reset:"Reset",resetAllBtn:"Reset all defaults",autoSyncTag:"Auto-synced across all modules",comparison:"Pathway comparison",m1ResultsSub:"Illustrative screening estimates; actual output requires site-specific engineering and resource data.",pathway:"Pathway",estimatedGen:"Estimated generation",fit:"Screening note",m1Note:"Biomass is only a plausible option where a sustainable, permitted and reliable feedstock supply exists. BESS output depends on usable capacity, power rating and round-trip efficiency.",solar:"Solar PV",bess:"Solar + BESS",biomass:"Biomass",biomassNote:"Requires verified feedstock, permits and resource assessment",bessNote:"After illustrative storage losses; suited for multi-shift or evening peak shifting",solarNote:"Estimated rooftop DC capacity: ",generation:"Estimated daily generation",roofCapacity:"Indicative rooftop capacity",loadCoverage:"Est. daily load coverage",effTariff:"Implied avg. tariff",budgetFit:"Budget screening",
+m2Title:"Policy-Adaptive ROI Recalculator",m2Sub:"Test how changes in project assumptions affect financial indicators.",m2Hint:"Baseline cost and annual savings sync from Energy Matcher, and can be freely overridden below.",installCost:"Installation cost (RM)",annualSavings:"Base annual electricity savings (RM)",maintenance:"Annual maintenance (RM)",incentive:"Illustrative eligible incentive (RM)",tariffChange:"Tariff scenario change (%)",lifetime:"Project evaluation period (years)",discount:"Discount rate (%)",recalculate:"Recalculate ROI",financialResults:"Financial results",roiNote:"Simple payback and simplified NPV exclude financing, degradation, tax treatment, replacement costs, inflation and other project-specific cash flows. Incentive input must only be used after eligibility is independently verified.",netInvestment:"Net initial investment",annualNet:"Adjusted annual net savings",payback:"Simple payback",roi:"Cumulative simple ROI",npv:"Simplified NPV",vizNetInv:"Net initial investment",vizCumNet:"Cumulative net savings (evaluation period)",
+m3Title:"Financing-First Commitment Simulator",m3Sub:"Compare a hypothetical fixed-rate instalment with estimated monthly savings.",financeInputs:"Financing assumptions",m3Hint:"No bank offers are connected. Choose a scenario for demonstration only.",provider:"Scenario label",projectCost:"Project cost (RM)",down:"Down payment (RM)",rate:"Annual interest rate (%)",term:"Financing period (years)",savings:"Monthly energy savings (RM)",monthlyMaint:"Monthly maintenance (RM)",simulate:"Run financing simulation",financeResults:"Financing comparison",financeNote:"Uses a standard monthly amortisation formula for a hypothetical fixed-rate loan. Actual bank products may use different rates, fees, structures and eligibility requirements.",loanAmount:"Financing amount",instalment:"Monthly instalment",netDifference:"Monthly net cash flow",totalInterest:"Total interest",vizMonthlySav:"Estimated monthly energy savings",vizMonthlyOut:"Monthly instalment + maintenance",cashflowPos:"Positive illustrative monthly cash flow: estimated savings exceed loan instalment + maintenance.",cashflowNeg:"Cash-flow deficit warning: monthly instalment + maintenance exceeds estimated energy savings by ",
+m4Title:"Johor Industrial Zone Readiness Estimator",m4Sub:"A preliminary site-screening score based on transparent, user-selected assumptions.",m4Hint:"The infrastructure score is a demo input, not a verified grid-capacity statement.",zoneInputs:"Location and site profile",location:"Industrial location",siteArea:"Usable site / rooftop area (m²)",demandLevel:"Energy demand level",siteSuit:"Site suitability (0–100)",solarPotential:"Solar potential (0–100)",infra:"Infrastructure information (0–100)",financialFit:"Financial feasibility (0–100)",assess:"Assess readiness",zoneResults:"Readiness assessment",zoneNote:"The score is a team-designed screening indicator, not an official Johor, government, utility or grid-connection rating. Verify local grid conditions and regulatory requirements (such as SEDA Malaysia guidelines) with licensed professionals.",overall:"Overall readiness score",classification:"Screening category",high:"Higher preliminary fit",medium:"Moderate preliminary fit",low:"Further information needed",
+reportTitle:"Project summary & live demo report",reportSub:"Reflects your current inputs across all nine modules — ready to print or save as PDF.",reportDesc:"Integrated renewable energy decision-support prototype",repProfileHead:"1. Active Company & Site Profile",repCalcHead:"2. Live Calculated Summary Across Modules",reportModules:"3. Module Coverage",module:"Module",purpose:"Purpose",status:"Demo status",reportNote:"All sample company information, simulated financing terms, readiness scores and scenario parameters are illustrative. This report is not a formal feasibility study or an offer of finance.",print:"Print / Save as PDF",backOverview:"Back to overview",footerText:"Illustrative data only — verify official sources before real-world use.",daily:"/day",yes:"Within budget",no:"Above budget",unknown:"Screening only",energyDemand:"Energy demand",site:"Site suitability",infrastructure:"Infrastructure information",financial:"Financial feasibility",
+ind_Electronics:"Electronics (24/7 or multi-shift cleanroom/assembly loads): Daytime Solar PV offsets base load, while BESS helps manage evening shift demand charges.",
+ind_Food:"Food processing (continuous refrigeration & thermal loads): High daytime coincidence with Solar PV; organic waste streams may warrant separate biomass feasibility screening.",
+ind_Metal:"Metal fabrication (high daytime machinery peaks): Strong match for direct Solar PV self-consumption during 1–2 daytime shifts.",
+ind_Chemical:"Chemical manufacturing (continuous process loads): Steady 24-hour demand benefits from maximum rooftop Solar PV paired with storage for peak shaving.",
+ind_Logistics:"Logistics / warehousing (large roof footprint, lower load density): Expansive roofs often support high PV capacity relative to site demand.",
+actionAltEnergy:"Assess non-rooftop alternatives such as energy efficiency, waste-heat recovery or off-site renewable electricity.",actionBuilding:"Use only preliminarily cleared building roof areas for the next solar feasibility study.",actionPolicy:"Verify current programme rules, eligibility and incentives against official policy documents."
+},
+zh:{
+navOverview:"总览",navMatcher:"能源匹配",navRoi:"投资回报计算",navFinance:"融资模拟",navZone:"工业区评估",navReport:"项目报告",demoMode:"演示模式",sideNote:"所有企业、融资及电网数字均为模拟假设，并非机构实时数据。",eyebrow:"柔佛 · 工业能源转型",pageTitle:"能源智能决策仪表板",heroPill:"基于模拟的决策支持",heroTitle:"为柔佛工业作出更明智的能源决策。",heroText:"在同一平台比较可再生能源方案、测试财务假设，并初步评估工业项目准备度。",startBtn:"开始评估 →",modules:"整合模块",languages:"界面语言",editable:"可调整假设",apis:"实时第三方 API",snapshot:"当前演示企业概况",snapshotSub:"随各模块输入参数变化实时联动更新",simulated:"模拟数据",monthlyUsage:"每月用电量",monthlyBill:"每月电费",operating:"每日运营时间",budget:"项目预算",modulesTitle:"探索四个核心模块",modulesSub:"选择模块，输入假设并查看计算结果",card1Title:"工业用电与多能源匹配系统",card1Text:"根据企业需求比较太阳能光伏、太阳能加储能及生物质能源。",card2Title:"政策自适应投资回报计算器",card2Text:"当电价或优惠假设变化时，重新计算回本时间及投资回报。",card3Title:"融资优先承诺模拟器",card3Text:"将假设融资月供与预计能源节省进行比较。",card4Title:"柔佛工业区准备度评估器",card4Text:"使用明确列出的模拟因素初步筛查场地及项目准备度。",disclaimer:"重要提示：这是教育及比赛演示原型。结果仅供参考，不构成工程、财务、税务、电网接入或投资建议。",
+m1Title:"工业用电与多能源匹配系统",m1Sub:"根据简化工业资料估算能源方案。",inputs:"企业输入资料",m1Hint:"修改后将自动同步基准数值至 ROI、融资、工业区评估及报告模块。",industry:"行业类型",kwh:"每月用电量（kWh）",bill:"每月电费（RM）",hours:"每日运营小时",roof:"可用屋顶面积（m²）",budgetField:"项目预算（RM）",calculate:"计算并同步",reset:"重置",resetAllBtn:"重置全部默认参数",autoSyncTag:"已跨模块实时联动",comparison:"能源方案比较",m1ResultsSub:"以下为模拟初步估算；实际结果需要现场工程及资源数据。",pathway:"能源方案",estimatedGen:"预计发电量",fit:"初步筛查说明",m1Note:"只有在具备可持续、获许可且可靠的燃料来源时，生物质能源才可能适用。储能结果取决于可用容量、功率及往返效率。",solar:"太阳能光伏",bess:"太阳能 + 电池储能",biomass:"生物质能源",biomassNote:"需核实稳定燃料来源、相关许可及资源评估",bessNote:"计入模拟储能损耗后；适合多班次或晚间高峰负荷转移",solarNote:"屋顶估算直流装机容量：",generation:"预计每日发电量",roofCapacity:"屋顶估算容量",loadCoverage:"预计日用电覆盖率",effTariff:"推算平均电价",budgetFit:"预算筛查",
+m2Title:"政策自适应投资回报计算器",m2Sub:"测试项目假设变化对财务指标的影响。",m2Hint:"基准成本与年节省已从能源匹配模块同步，您也可在下方自由微调。",installCost:"安装成本（RM）",annualSavings:"基准每年电费节省（RM）",maintenance:"每年维护成本（RM）",incentive:"模拟符合资格的优惠金额（RM）",tariffChange:"电价情景变化（%）",lifetime:"项目评估年限（年）",discount:"折现率（%）",recalculate:"重新计算 ROI",financialResults:"财务计算结果",roiNote:"简单回本时间及简化 NPV 未考虑融资、设备衰减、税务处理、更换成本、通货膨胀及其他项目现金流。只有在独立核实资格后，才可输入优惠金额。",netInvestment:"净初始投资",annualNet:"调整后每年净节省",payback:"简单回本时间",roi:"评估期累计简单 ROI",npv:"简化 NPV",vizNetInv:"净初始投资额",vizCumNet:"评估期累计净节省",
+m3Title:"融资优先承诺模拟器",m3Sub:"比较假设固定利率月供与预计每月节省。",financeInputs:"融资假设",m3Hint:"没有连接任何银行贷款产品。方案仅用于演示。",provider:"模拟方案名称",projectCost:"项目成本（RM）",down:"首付款（RM）",rate:"年利率（%）",term:"融资年限（年）",savings:"每月能源节省（RM）",monthlyMaint:"每月维护成本（RM）",simulate:"运行融资模拟",financeResults:"融资比较结果",financeNote:"采用假设固定利率贷款的标准月供摊还公式。真实银行产品可能采用不同利率、费用、结构及资格条件。",loanAmount:"融资金额",instalment:"每月供款",netDifference:"每月净现金流",totalInterest:"总利息",vizMonthlySav:"预计每月电费节省",vizMonthlyOut:"每月供款 + 维护支出",cashflowPos:"正向现金流提示：预计每月电费节省高于贷款月供与维护支出。",cashflowNeg:"现金流缺口提示：每月供款与维护支出高于预计电费节省，每月净支出约 ",
+m4Title:"柔佛工业区准备度评估器",m4Sub:"根据透明且由用户设定的假设进行初步场地筛查。",m4Hint:"基础设施分数是演示输入，不代表已核实的电网容量。",zoneInputs:"地点及场地资料",location:"工业区地点",siteArea:"可用场地／屋顶面积（m²）",demandLevel:"能源需求水平",siteSuit:"场地适合度（0–100）",solarPotential:"太阳能潜力（0–100）",infra:"基础设施资料（0–100）",financialFit:"财务可行性（0–100）",assess:"评估准备度",zoneResults:"准备度评估",zoneNote:"此分数为团队设计的初步筛查指标，并非柔佛州政府、公用事业机构或电网接入评级。实际落地需结合当地电网条件，并向 SEDA Malaysia 等官方渠道及持牌机构核实。",overall:"整体准备度分数",classification:"初步筛查类别",high:"初步适合度较高",medium:"初步适合度中等",low:"需要更多资料",
+reportTitle:"项目摘要与实时演示报告",reportSub:"实时汇总当前四个模块的最新计算参数，可直接打印或保存为 PDF。",reportDesc:"综合可再生能源决策支持原型",repProfileHead:"1. 当前企业与场地概况",repCalcHead:"2. 各模块实时计算结果汇总",reportModules:"3. 模块覆盖范围",module:"模块",purpose:"用途",status:"演示状态",reportNote:"所有企业样本资料、模拟融资条件、准备度分数及情景参数均为示例。本报告不是正式可行性研究或融资报价。",print:"打印／保存为 PDF",backOverview:"返回总览",footerText:"仅为模拟数据——实际使用前请核实官方来源。",daily:"/日",yes:"在预算范围内",no:"超过预算",unknown:"仅供初步筛查",energyDemand:"能源需求",site:"场地适合度",infrastructure:"基础设施资料",financial:"财务可行性",
+ind_Electronics:"电子制造业（多班次/洁净室连续负荷）：日间光伏可直接抵消基础负荷，搭配储能（BESS）有助于缓解晚班需量电费。",
+ind_Food:"食品加工业（持续制冷与热力负荷）：与日间太阳能发电高度契合；若涉及有机废料，可额外评估生物质可行性。",
+ind_Metal:"金属加工业（日间设备集中运行峰值高）：与 1–2 班制日间自发自用光伏匹配度较高。",
+ind_Chemical:"化工制造业（24 小时连续工艺负荷）：全天候稳定用电适合最大化屋顶光伏，并配合储能削峰。",
+ind_Logistics:"物流与仓储业（屋顶面积大、单位面积用电密度较低）：宽阔屋顶往往具备较高的装机潜力。",
+actionAltEnergy:"评估能源效率、废热回收或场外可再生电力等替代方案。",actionBuilding:"下一阶段太阳能可行性研究只采用初步筛查合格的建筑屋顶面积。",actionPolicy:"根据官方政策文件核实现行计划规则、资格条件及奖励。"
+},
+ms:{
+navOverview:"Gambaran",navMatcher:"Pemadanan Tenaga",navRoi:"Pengiraan Semula ROI",navFinance:"Simulator Pembiayaan",navZone:"Kesediaan Zon",navReport:"Laporan Projek",demoMode:"Mod demo",sideNote:"Semua angka syarikat, pembiayaan dan grid ialah andaian simulasi, bukan data institusi secara langsung.",eyebrow:"JOHOR · PERALIHAN TENAGA INDUSTRI",pageTitle:"Papan Pemuka Kecerdasan Tenaga",heroPill:"SOKONGAN KEPUTUSAN BERASASKAN SIMULASI",heroTitle:"Buat keputusan tenaga yang lebih bijak untuk industri Johor.",heroText:"Bandingkan laluan tenaga boleh diperbaharui, uji andaian kewangan dan saring kesediaan projek industri dalam satu platform.",startBtn:"Mula penilaian →",modules:"Modul bersepadu",languages:"Bahasa antara muka",editable:"Andaian boleh diubah",apis:"API pihak ketiga langsung",snapshot:"Profil syarikat aktif",snapshotSub:"Dikemas kini secara dinamik apabila anda melaraskan andaian merentas modul",simulated:"DATA SIMULASI",monthlyUsage:"Penggunaan elektrik bulanan",monthlyBill:"Bil elektrik bulanan",operating:"Waktu operasi",budget:"Bajet projek",modulesTitle:"Terokai empat modul utama",modulesSub:"Pilih modul untuk memasukkan andaian dan melihat hasil pengiraan",card1Title:"Pemadanan Beban Industri & Pelbagai Tenaga",card1Text:"Bandingkan Solar PV, Solar + BESS dan Biojisim mengikut keperluan perniagaan.",card2Title:"Pengira Semula ROI Adaptif Dasar",card2Text:"Kira semula tempoh pulangan dan pulangan pelaburan apabila andaian tarif atau insentif berubah.",card3Title:"Simulator Komitmen Pembiayaan",card3Text:"Bandingkan ansuran pembiayaan hipotesis dengan anggaran penjimatan tenaga.",card4Title:"Penganggar Kesediaan Zon Perindustrian Johor",card4Text:"Saring kesediaan tapak dan projek menggunakan faktor yang dinyatakan dan disimulasikan.",disclaimer:"Penting: Ini ialah prototaip pendidikan untuk pertandingan. Hasil hanyalah petunjuk dan bukan nasihat kejuruteraan, kewangan, cukai, sambungan grid atau pelaburan.",
+m1Title:"Pemadanan Beban Industri & Pelbagai Tenaga",m1Sub:"Anggarkan laluan tenaga berdasarkan profil industri ringkas.",inputs:"Input syarikat",m1Hint:"Perubahan menyelaraskan angka asas secara automatik ke modul ROI, Pembiayaan, Zon dan Laporan.",industry:"Jenis industri",kwh:"Penggunaan elektrik bulanan (kWh)",bill:"Bil elektrik bulanan (RM)",hours:"Waktu operasi sehari",roof:"Keluasan bumbung boleh guna (m²)",budgetField:"Bajet projek (RM)",calculate:"Kira & selaras",reset:"Set semula",resetAllBtn:"Set semula semua lalai",autoSyncTag:"Diselaraskan merentas semua modul",comparison:"Perbandingan laluan tenaga",m1ResultsSub:"Anggaran saringan simulasi; hasil sebenar memerlukan data kejuruteraan dan sumber khusus tapak.",pathway:"Laluan tenaga",estimatedGen:"Anggaran penjanaan",fit:"Nota saringan",m1Note:"Biojisim hanya berpotensi jika bekalan bahan suapan yang mampan, dibenarkan dan boleh dipercayai tersedia. Hasil BESS bergantung pada kapasiti boleh guna, kadar kuasa dan kecekapan kitaran.",solar:"Solar PV",bess:"Solar + BESS",biomass:"Tenaga Biojisim",biomassNote:"Memerlukan bahan suapan disahkan, permit dan penilaian sumber",bessNote:"Selepas kerugian simpanan ilustrasi; sesuai untuk syif berganda atau anjakan puncak malam",solarNote:"Anggaran kapasiti DC bumbung: ",generation:"Anggaran penjanaan harian",roofCapacity:"Anggaran kapasiti bumbung",loadCoverage:"Anggaran liputan beban harian",effTariff:"Purata tarif tersirat",budgetFit:"Saringan bajet",
+m2Title:"Pengira Semula ROI Adaptif Dasar",m2Sub:"Uji kesan perubahan andaian projek terhadap petunjuk kewangan.",m2Hint:"Kos asas dan penjimatan tahunan diselaraskan daripada Pemadanan Tenaga dan boleh diubah suai di bawah.",installCost:"Kos pemasangan (RM)",annualSavings:"Penjimatan elektrik tahunan asas (RM)",maintenance:"Penyelenggaraan tahunan (RM)",incentive:"Insentif layak simulasi (RM)",tariffChange:"Perubahan senario tarif (%)",lifetime:"Tempoh penilaian projek (tahun)",discount:"Kadar diskaun (%)",recalculate:"Kira semula ROI",financialResults:"Hasil kewangan",roiNote:"Tempoh pulangan mudah dan NPV ringkas tidak mengambil kira pembiayaan, kemerosotan prestasi, layanan cukai, kos penggantian, inflasi dan aliran tunai khusus projek yang lain. Insentif hanya boleh dimasukkan selepas kelayakan disahkan secara berasingan.",netInvestment:"Pelaburan awal bersih",annualNet:"Penjimatan bersih tahunan terlaras",payback:"Tempoh pulangan mudah",roi:"ROI mudah terkumpul",npv:"NPV ringkas",vizNetInv:"Pelaburan awal bersih",vizCumNet:"Penjimatan bersih terkumpul (tempoh penilaian)",
+m3Title:"Simulator Komitmen Pembiayaan",m3Sub:"Bandingkan ansuran kadar tetap hipotesis dengan anggaran penjimatan bulanan.",financeInputs:"Andaian pembiayaan",m3Hint:"Tiada tawaran bank disambungkan. Pilih senario untuk demonstrasi sahaja.",provider:"Label senario",projectCost:"Kos projek (RM)",down:"Bayaran pendahuluan (RM)",rate:"Kadar faedah tahunan (%)",term:"Tempoh pembiayaan (tahun)",savings:"Penjimatan tenaga bulanan (RM)",monthlyMaint:"Penyelenggaraan bulanan (RM)",simulate:"Jalankan simulasi pembiayaan",financeResults:"Perbandingan pembiayaan",financeNote:"Menggunakan formula pelunasan bulanan standard bagi pinjaman kadar tetap hipotesis. Produk bank sebenar mungkin mempunyai kadar, fi, struktur dan syarat kelayakan yang berbeza.",loanAmount:"Jumlah pembiayaan",instalment:"Ansuran bulanan",netDifference:"Aliran tunai bersih bulanan",totalInterest:"Jumlah faedah",vizMonthlySav:"Anggaran penjimatan elektrik bulanan",vizMonthlyOut:"Ansuran bulanan + penyelenggaraan",cashflowPos:"Aliran tunai bulanan positif: anggaran penjimatan melebihi ansuran pinjaman + penyelenggaraan.",cashflowNeg:"Amaran defisit aliran tunai: ansuran bulanan + penyelenggaraan melebihi anggaran penjimatan sebanyak ",
+m4Title:"Penganggar Kesediaan Zon Perindustrian Johor",m4Sub:"Saringan awal tapak berdasarkan andaian telus yang dipilih pengguna.",m4Hint:"Skor infrastruktur ialah input demo, bukan kenyataan kapasiti grid yang telah disahkan.",zoneInputs:"Profil lokasi dan tapak",location:"Lokasi perindustrian",siteArea:"Keluasan tapak / bumbung boleh guna (m²)",demandLevel:"Tahap permintaan tenaga",siteSuit:"Kesesuaian tapak (0–100)",solarPotential:"Potensi solar (0–100)",infra:"Maklumat infrastruktur (0–100)",financialFit:"Kebolehlaksanaan kewangan (0–100)",assess:"Nilai kesediaan",zoneResults:"Penilaian kesediaan",zoneNote:"Skor ini ialah petunjuk saringan yang direka oleh pasukan, bukan penarafan rasmi kerajaan Johor, utiliti atau sambungan grid. Sahkan keadaan grid tempatan dan garis panduan rasmi (seperti SEDA Malaysia) dengan profesional bertauliah.",overall:"Skor kesediaan keseluruhan",classification:"Kategori saringan",high:"Kesesuaian awal lebih tinggi",medium:"Kesesuaian awal sederhana",low:"Maklumat lanjut diperlukan",
+reportTitle:"Ringkasan projek & laporan demo langsung",reportSub:"Memaparkan input semasa anda merentas keempat-empat modul — sedia untuk dicetak atau disimpan sebagai PDF.",reportDesc:"Prototaip sokongan keputusan tenaga boleh diperbaharui bersepadu",repProfileHead:"1. Profil Syarikat & Tapak Aktif",repCalcHead:"2. Ringkasan Pengiraan Langsung Merentas Modul",reportModules:"3. Liputan Modul",module:"Modul",purpose:"Tujuan",status:"Status demo",reportNote:"Semua maklumat syarikat contoh, terma pembiayaan simulasi, skor kesediaan dan parameter senario adalah ilustrasi. Laporan ini bukan kajian kebolehlaksanaan rasmi atau tawaran pembiayaan.",print:"Cetak / Simpan sebagai PDF",backOverview:"Kembali ke gambaran",footerText:"Data ilustrasi sahaja — sahkan sumber rasmi sebelum penggunaan sebenar.",daily:"/hari",yes:"Dalam bajet",no:"Melebihi bajet",unknown:"Saringan sahaja",energyDemand:"Permintaan tenaga",site:"Kesesuaian tapak",infrastructure:"Maklumat infrastruktur",financial:"Kebolehlaksanaan kewangan",
+ind_Electronics:"Elektronik (beban bilik bersih / pemasangan berbilang syif): Solar PV siang hari mengimbangi beban asas, manakala BESS membantu mengurus permintaan puncak syif malam.",
+ind_Food:"Pemprosesan makanan (penyejukan berterusan & beban terma): Padanan tinggi dengan penjanaan solar siang hari; sisa organik boleh disaring berasingan untuk biojisim.",
+ind_Metal:"Fabrikasi logam (puncak jentera waktu siang): Padanan kukuh untuk penggunaan sendiri Solar PV secara terus semasa 1–2 syif siang.",
+ind_Chemical:"Pembuatan kimia (beban proses berterusan): Permintaan 24 jam yang stabil mendapat manfaat daripada Solar PV bumbung maksimum bersama storan untuk pengurangan puncak.",
+ind_Logistics:"Logistik / pergudangan (bumbung luas, ketumpatan beban rendah): Bumbung yang luas sering menyokong kapasiti PV yang tinggi berbanding permintaan tapak."
+}};
+
+T.en.saveProfile="Save profile";T.en.exportData="Export data";T.en.importData="Import data";T.en.sampleData="Load sample";
+T.zh.saveProfile="保存资料";T.zh.exportData="导出数据";T.zh.importData="导入数据";T.zh.sampleData="载入示例";
+T.ms.saveProfile="Simpan profil";T.ms.exportData="Eksport data";T.ms.importData="Import data";T.ms.sampleData="Muat data contoh";
+// V5 module labels and helper copy (three-language interface)
+Object.assign(T.en,{leaseShareLabel:"Illustrative lease / PPA payment (% of monthly benefit)",leaseShareHint:"Editable demo assumption only; actual PPA terms require a supplier quotation.",scenarioTitle:"Solar scenario comparison",scenarioSub:"Compare the same PV system with and without battery storage. This is a simplified monthly energy balance, not an interval dispatch simulation.",scenarioCol:"Scenario",selfCol:"Self-consumed",exportCol:"Exported",benefitCol:"Monthly benefit",paybackCol:"Simple payback",scenarioNote:"The battery scenario uses the entered usable battery capacity and an illustrative 90% discharge/usable-energy factor. It does not model battery power limits, hourly load curves, degradation or replacement.",batteryCostLabel:"Battery installed cost assumption (RM/kWh)",batteryCostHint:"Illustrative cost assumption; obtain a supplier quotation for project evaluation.",scenarioCostCol:"Estimated cost",selfConsumptionRatio:"Self-consumption ratio",solarDemandShare:"Solar contribution to demand",batteryShifted:"Battery-shifted energy"});
+Object.assign(T.zh,{leaseShareLabel:"示范租赁／PPA付款比例（占每月收益）",leaseShareHint:"仅供演示的可编辑假设；实际 PPA 条款须以供应商报价为准。",scenarioTitle:"太阳能方案情景比较",scenarioSub:"比较相同太阳能系统在不使用及使用电池储能时的表现。这是简化的月度能源平衡，并非逐时充放电模拟。",scenarioCol:"方案",selfCol:"自用电量",exportCol:"输出电量",benefitCol:"每月收益",paybackCol:"简单回本期",scenarioNote:"电池情景使用输入的可用容量及示范性的 90% 可用能量系数；未模拟电池功率限制、逐时负荷曲线、衰减或更换成本。",batteryCostLabel:"电池安装成本假设（RM/kWh）",batteryCostHint:"仅为示范成本假设；项目评估应取得供应商报价。",scenarioCostCol:"预计成本",selfConsumptionRatio:"太阳能自用率",solarDemandShare:"太阳能满足用电比例",batteryShifted:"电池转移电量"});
+Object.assign(T.ms,{leaseShareLabel:"Bayaran pajakan / PPA ilustrasi (% daripada manfaat bulanan)",leaseShareHint:"Andaian demo yang boleh diedit sahaja; terma PPA sebenar tertakluk kepada sebut harga pembekal.",scenarioTitle:"Perbandingan senario solar",scenarioSub:"Bandingkan sistem PV yang sama dengan dan tanpa bateri. Ini ialah imbangan tenaga bulanan ringkas, bukan simulasi dispatch mengikut sela masa.",scenarioCol:"Senario",selfCol:"Penggunaan sendiri",exportCol:"Dieksport",benefitCol:"Manfaat bulanan",paybackCol:"Tempoh pulangan",scenarioNote:"Senario bateri menggunakan kapasiti boleh guna yang dimasukkan dan faktor tenaga boleh guna ilustrasi 90%; had kuasa, profil beban setiap jam, degradasi dan penggantian tidak dimodelkan.",batteryCostLabel:"Andaian kos pemasangan bateri (RM/kWh)",batteryCostHint:"Andaian kos ilustrasi sahaja; dapatkan sebut harga pembekal untuk penilaian projek.",scenarioCostCol:"Anggaran kos",selfConsumptionRatio:"Nisbah penggunaan sendiri",solarDemandShare:"Sumbangan solar kepada permintaan",batteryShifted:"Tenaga dialihkan oleh bateri"});
+Object.assign(T.en,{solarCalcTitle:"Industrial Solar Savings Calculator",solarCalcSub:"Estimate self-consumption, export, savings and project payback using your factory load profile.",dayUseLabel:"Daytime electricity use (8am–5pm, % of total)",dayUseHint:"Estimate the share of monthly electricity consumed during daylight hours.",systemSizeLabel:"Solar system size (kWp)",systemSizeHint:"System size is capped by the usable rooftop estimate and must be confirmed by a site layout.",solarCostLabel:"Installed cost assumption (RM/kWp)",exportRateLabel:"Export credit assumption (RM/kWh)",sunHoursLabel:"Peak sun hours (hours/day)",prLabel:"System performance ratio",batteryLabel:"Battery storage",batteryOff:"Off",batteryOn:"Include battery",batteryCapacityLabel:"Battery capacity (kWh)",batteryHint:"Illustrative usable energy capacity; final design requires a load and dispatch study.",financeMethodLabel:"Financing method",cashMethod:"Cash purchase",greenLoanMethod:"Illustrative green loan",leaseMethod:"Illustrative lease / PPA",loanRateLabel:"Annual loan interest (%)",loanTermLabel:"Loan term (years)",solarOandMLabel:"Annual operation & maintenance (RM)",runSolarCalc:"Calculate solar estimate",resetSolarCalc:"Reset calculator",solarCalcAssumption:"Illustrative industrial screening model. Export credit, tariff treatment, system cost, incentives and financing must be verified for the applicable Malaysian programme and customer category. No rebate is automatically deducted.",solarEstimateTitle:"Your Industrial Solar Estimate",solarMonthlyGen:"Monthly solar generation",solarSelfUse:"Solar self-consumed",solarExport:"Exported electricity",solarSavings:"Monthly bill savings",solarExportCredit:"Monthly export credit",solarTotalBenefit:"Total monthly benefit",solarPayback:"Simple payback period",solar25Roi:"25-year net simple ROI",solarSystemCost:"Estimated system cost",solarLoanPayment:"Estimated monthly loan payment",solarNetCash:"Monthly benefit after financing & O&M",solarRoofLimit:"Selected system size was capped by estimated usable roof capacity.",solarBatteryShift:"Estimated battery-shifted energy is limited by battery capacity and remaining night load.",solarCalcNote:"Results are indicative only. The model does not reproduce an official Solar ATAP/NEM settlement bill, demand charges, time-of-use tariffs, degradation, replacement costs, taxes or detailed battery dispatch. Confirm eligibility, export rules and technical requirements with the relevant authorities and qualified professionals."});
+Object.assign(T.en,{navAudit:"Energy Audit",navCarbon:"Carbon & ESG",navMonitor:"Smart Monitoring",navAction:"Action Plan",card5Title:"Industrial Energy Audit",card5Text:"Review energy intensity, load factor and efficiency opportunities.",card6Title:"Carbon & ESG Tracker",card6Text:"Estimate operational electricity emissions and reduction scenarios.",card7Title:"Smart Energy Monitoring",card7Text:"Import meter data, inspect load patterns and build a simple forecast.",card8Title:"Action Plan & Reporting",card8Text:"Turn analysis into prioritized next steps and a project checklist.",auditTitle:"Industrial Energy Audit",auditSub:"A first-pass diagnostic using the company's declared electricity profile.",auditInputs:"Audit assumptions",peakLoad:"Peak demand (kW)",production:"Monthly production (units)",targetSaving:"Efficiency opportunity (%)",runAudit:"Run energy audit",auditResults:"Diagnostic indicators",auditDisclaimer:"Screening only. A formal audit requires interval meter data, equipment inventory, operating schedules and on-site verification.",carbonTitle:"Carbon & ESG Tracker",carbonSub:"Estimate Scope 2 location-based emissions from purchased electricity.",carbonInputs:"Emission assumptions",gridFactor:"Grid emission factor (kg CO₂e/kWh)",reductionTarget:"Reduction target (%)",renewableShare:"Renewable electricity share (%)",calculateCarbon:"Calculate carbon baseline",carbonResults:"Estimated emissions",carbonDisclaimer:"The emission factor is an editable illustrative placeholder, not a verified current Malaysia grid factor. Replace it with the applicable official factor and reporting boundary before disclosure. This simplified estimate covers purchased electricity only.",monitorTitle:"Smart Energy Monitoring",monitorSub:"Import interval meter readings or run a transparent synthetic load profile.",meterData:"Meter data",csvHint:"Upload CSV with a kWh column. A timestamp column is optional. Example: timestamp,kWh",importCsv:"Import CSV",syntheticLoad:"Load simulated 24-hour profile",loadPattern:"Load pattern",monitorDisclaimer:"Synthetic profile and forecast are demonstration calculations, not live telemetry or a machine-learning prediction. CSV data is processed in this browser only.",actionTitle:"Industrial Energy Transition Action Plan",actionSub:"A practical sequence from screening to implementation readiness.",recommendedActions:"Recommended next steps",refreshActions:"Refresh recommendations",printPlan:"Print action plan",projectGate:"Project decision gates",gate:"Gate",evidence:"Evidence required",owner:"Suggested owner",reportExtra:"Additional modules",auditLabel:"Energy audit",carbonLabel:"Carbon & ESG",monitorLabel:"Smart monitoring",actionLabel:"Action plan",monthlyIntensity:"Energy intensity",loadFactor:"Estimated load factor",savingPotential:"Potential annual savings",baselineEmissions:"Annual baseline emissions",targetEmissions:"Emissions after target",renewableReduction:"Reduction from renewable share",sampleProfile:"Illustrative profile",actualData:"Imported meter data",averageLoad:"Average interval use",peakInterval:"Highest interval use",forecast30:"30-day indicative energy",dataPoints:"Data points",noData:"No interval data loaded",actionSolar:"Assess rooftop Solar PV engineering potential and self-consumption.",actionMeter:"Obtain 15-minute or 30-minute interval meter data and validate peak demand.",actionAudit:"Commission a qualified energy audit and equipment efficiency review.",actionCarbon:"Replace the placeholder grid factor with the applicable official reporting factor.",actionFinance:"Request comparable quotations and independently verify financing terms.",actionGrid:"Confirm grid connection/export requirements with the relevant utility and qualified professionals.",actionBiomass:"Only investigate biomass if sustainable feedstock, permits and logistics can be verified.",actionStorage:"Evaluate BESS using load timing, power rating, usable capacity and cycle economics.",actionDisclaimer:"Recommendations are decision-support prompts. Confirm technical feasibility, permits, grid connection, procurement and financing with qualified parties before committing capital."});
+Object.assign(T.zh,{navAudit:"能源审计",navCarbon:"碳排放与 ESG",navMonitor:"智能监控",navAction:"行动计划",card5Title:"工业能源审计",card5Text:"检查能源强度、负载率及节能机会。",card6Title:"碳排放与 ESG 追踪",card6Text:"估算购电排放及减排情景。",card7Title:"智能能源监控",card7Text:"导入电表数据、检查负荷模式并进行简单预测。",card8Title:"行动计划与报告",card8Text:"将分析结果转化为优先行动及项目清单。",auditTitle:"工业能源审计",auditSub:"根据企业提供的用电资料进行初步诊断。",auditInputs:"审计假设",peakLoad:"最高需量（kW）",production:"每月产量（件）",targetSaving:"节能机会（%）",runAudit:"运行能源审计",auditResults:"诊断指标",auditDisclaimer:"仅供初步筛查。正式能源审计需要间隔电表数据、设备清单、运营时间表及现场核实。",carbonTitle:"碳排放与 ESG 追踪",carbonSub:"估算外购电力产生的 Scope 2 地点基准排放。",carbonInputs:"排放假设",gridFactor:"电网排放因子（kg CO₂e/kWh）",reductionTarget:"减排目标（%）",renewableShare:"可再生电力比例（%）",calculateCarbon:"计算碳排放基准",carbonResults:"预计排放量",carbonDisclaimer:"排放因子是可编辑的示例占位值，并非已核实的马来西亚最新电网因子。正式披露前必须替换为适用官方因子并确认报告边界。本估算仅涵盖外购电力。",monitorTitle:"智能能源监控",monitorSub:"导入间隔电表读数，或运行透明的模拟负荷曲线。",meterData:"电表数据",csvHint:"上传含有 kWh 栏位的 CSV，可选时间戳栏位。示例：timestamp,kWh",importCsv:"导入 CSV",syntheticLoad:"载入模拟 24 小时负荷",loadPattern:"负荷模式",monitorDisclaimer:"模拟曲线及预测仅为演示计算，并非实时遥测或机器学习预测。CSV 数据仅在本浏览器处理。",actionTitle:"工业能源转型行动计划",actionSub:"从初步筛查到项目落地准备的实际步骤。",recommendedActions:"建议后续行动",refreshActions:"更新建议",printPlan:"打印行动计划",projectGate:"项目决策关卡",gate:"关卡",evidence:"所需证据",owner:"建议负责人",reportExtra:"新增模块",auditLabel:"能源审计",carbonLabel:"碳排放与 ESG",monitorLabel:"智能监控",actionLabel:"行动计划",monthlyIntensity:"能源强度",loadFactor:"估算负载率",savingPotential:"潜在年度节省",baselineEmissions:"年度排放基准",targetEmissions:"目标减排后排放",renewableReduction:"可再生电力减排量",sampleProfile:"示例曲线",actualData:"已导入电表数据",averageLoad:"平均间隔用电量",peakInterval:"最高间隔用电量",forecast30:"30 天参考用电量",dataPoints:"数据点数",noData:"尚未载入间隔数据",actionSolar:"评估屋顶太阳能工程潜力及现场自用比例。",actionMeter:"取得 15 分钟或 30 分钟间隔电表数据，并核实最高需量。",actionAudit:"委托合资格能源审计人员检查设备效率。",actionCarbon:"以适用的官方报告排放因子替换占位值。",actionFinance:"索取可比较报价，并独立核实融资条款。",actionGrid:"向相关电力机构及合资格专业人士确认电网接入和余电输出要求。",actionBiomass:"只有在可核实可持续燃料、许可及物流时才评估生物质。",actionStorage:"根据负荷时间、功率、可用容量及循环经济性评估储能。",actionDisclaimer:"这些建议仅用于辅助决策。投入资金前，应由合资格单位确认技术可行性、许可、电网接入、采购及融资。"});
+Object.assign(T.ms,{navAudit:"Audit Tenaga",navCarbon:"Karbon & ESG",navMonitor:"Pemantauan Pintar",navAction:"Pelan Tindakan",card5Title:"Audit Tenaga Industri",card5Text:"Semak intensiti tenaga, faktor beban dan peluang kecekapan.",card6Title:"Penjejak Karbon & ESG",card6Text:"Anggar pelepasan elektrik dan senario pengurangan.",card7Title:"Pemantauan Tenaga Pintar",card7Text:"Import data meter, semak corak beban dan bina ramalan ringkas.",card8Title:"Pelan Tindakan & Laporan",card8Text:"Tukar analisis kepada langkah keutamaan dan senarai semak projek.",auditTitle:"Audit Tenaga Industri",auditSub:"Diagnosis awal menggunakan profil elektrik yang diisytiharkan syarikat.",auditInputs:"Andaian audit",peakLoad:"Permintaan puncak (kW)",production:"Pengeluaran bulanan (unit)",targetSaving:"Peluang kecekapan (%)",runAudit:"Jalankan audit tenaga",auditResults:"Petunjuk diagnosis",auditDisclaimer:"Saringan awal sahaja. Audit formal memerlukan data meter sela, inventori peralatan, jadual operasi dan pengesahan di tapak.",carbonTitle:"Penjejak Karbon & ESG",carbonSub:"Anggar pelepasan Scope 2 berasaskan lokasi daripada elektrik yang dibeli.",carbonInputs:"Andaian pelepasan",gridFactor:"Faktor pelepasan grid (kg CO₂e/kWh)",reductionTarget:"Sasaran pengurangan (%)",renewableShare:"Bahagian elektrik boleh baharu (%)",calculateCarbon:"Kira garis dasar karbon",carbonResults:"Anggaran pelepasan",carbonDisclaimer:"Faktor pelepasan ialah nilai contoh yang boleh diubah, bukan faktor grid Malaysia semasa yang telah disahkan. Gantikan dengan faktor rasmi yang berkenaan dan sahkan sempadan pelaporan sebelum pendedahan. Anggaran ringkas ini hanya meliputi elektrik yang dibeli.",monitorTitle:"Pemantauan Tenaga Pintar",monitorSub:"Import bacaan meter sela atau jalankan profil beban sintetik yang telus.",meterData:"Data meter",csvHint:"Muat naik CSV dengan lajur kWh. Lajur cap masa adalah pilihan. Contoh: timestamp,kWh",importCsv:"Import CSV",syntheticLoad:"Muat profil 24 jam simulasi",loadPattern:"Corak beban",monitorDisclaimer:"Profil sintetik dan ramalan ialah pengiraan demonstrasi, bukan telemetri langsung atau ramalan pembelajaran mesin. Data CSV diproses dalam pelayar ini sahaja.",actionTitle:"Pelan Tindakan Peralihan Tenaga Industri",actionSub:"Urutan praktikal daripada saringan kepada kesediaan pelaksanaan.",recommendedActions:"Langkah seterusnya yang disyorkan",refreshActions:"Segar semula cadangan",printPlan:"Cetak pelan tindakan",projectGate:"Peringkat keputusan projek",gate:"Peringkat",evidence:"Bukti diperlukan",owner:"Pemilik dicadangkan",reportExtra:"Modul tambahan",auditLabel:"Audit tenaga",carbonLabel:"Karbon & ESG",monitorLabel:"Pemantauan pintar",actionLabel:"Pelan tindakan",monthlyIntensity:"Intensiti tenaga",loadFactor:"Faktor beban anggaran",savingPotential:"Potensi penjimatan tahunan",baselineEmissions:"Garis dasar pelepasan tahunan",targetEmissions:"Pelepasan selepas sasaran",renewableReduction:"Pengurangan daripada elektrik boleh baharu",sampleProfile:"Profil ilustrasi",actualData:"Data meter diimport",averageLoad:"Penggunaan sela purata",peakInterval:"Penggunaan sela tertinggi",forecast30:"Tenaga indikatif 30 hari",dataPoints:"Titik data",noData:"Tiada data sela dimuatkan",actionSolar:"Nilai potensi kejuruteraan Solar PV bumbung dan penggunaan sendiri.",actionMeter:"Dapatkan data meter sela 15 atau 30 minit dan sahkan permintaan puncak.",actionAudit:"Lantik juruaudit tenaga bertauliah dan semak kecekapan peralatan.",actionCarbon:"Gantikan faktor contoh dengan faktor rasmi pelaporan yang berkenaan.",actionFinance:"Dapatkan sebut harga setanding dan sahkan terma pembiayaan secara bebas.",actionGrid:"Sahkan keperluan sambungan grid/eksport dengan utiliti dan profesional bertauliah.",actionBiomass:"Nilai biojisim hanya jika bahan suapan mampan, permit dan logistik dapat disahkan.",actionStorage:"Nilai BESS berdasarkan masa beban, kadar kuasa, kapasiti boleh guna dan ekonomi kitaran.",actionDisclaimer:"Cadangan ialah panduan sokongan keputusan. Sahkan kebolehlaksanaan teknikal, permit, sambungan grid, perolehan dan pembiayaan dengan pihak berkelayakan sebelum komitmen modal."});
+
+Object.assign(T.en,{navBuilding:"Building Assessment",card9Title:"Building-Level Solar Suitability Assessment",card9Text:"Assess warehouse, office and production buildings separately before recommending solar PV.",buildingTitle:"Building-Level Solar Suitability Assessment",buildingSub:"Assess each building separately. One industrial site may have different suitability outcomes across its warehouse, office and production areas.",buildingInputs:"Building safety and technical screening",buildingHint:"Edit the preliminary conditions for each building, then run the assessment. These inputs are illustrative screening assumptions.",buildingCol:"Building",hazardCol:"Hazardous-area concern",roofCol:"Roof condition",fireCol:"Fire access",electricalCol:"Electrical review",shadeCol:"Shading",warehouse:"Warehouse",office:"Office Building",productionBuilding:"Production Building",yesOption:"Yes",noOption:"No",unknownOption:"Unknown",roofPass:"Inspected / suitable",roofReview:"Needs inspection",roofFail:"Not suitable",clear:"Clear",blocked:"Obstructed",compliant:"Reviewed / compliant",needsReview:"Needs review",lowShade:"Low",highShade:"High",runBuilding:"Run building assessment",resetBuilding:"Reset example",buildingResults:"Building-level recommendations",buildingDisclaimer:"Preliminary screening only — not a safety certificate or permission to install. Hazardous-area classification, structural capacity, fire protection, electrical design, grid connection and installation methods must be assessed by qualified professionals. A hazardous-area concern does not automatically prohibit solar on every separate building.",potentiallySuitable:"Potentially suitable",furtherAssessment:"Further assessment required",notSuitable:"Not suitable based on current inputs",nextStepTechnical:"Next step: obtain a qualified structural, electrical, fire-safety and grid assessment before proceeding.",nextStepHazard:"Next step: confirm hazardous-area classification and obtain a site-specific safety review before considering installation.",nextStepRoof:"Next step: resolve roof condition and structural capacity before considering installation.",nextStepFire:"Next step: review fire access and emergency arrangements before considering installation.",nextStepElectrical:"Next step: obtain a qualified electrical review before considering installation.",nextStepShade:"Next step: conduct a solar yield assessment; high shading may reduce project viability.",nextStepReady:"Next step: proceed to formal engineering, safety and grid-connection assessment.",screeningOnly:"Screening result",reasonHazard:"Hazardous-area concern reported",reasonRoof:"Roof condition is not confirmed suitable",reasonRoofFail:"Roof marked as unsuitable",reasonFire:"Fire access is obstructed or unknown",reasonElectrical:"Electrical compliance is not confirmed",reasonShade:"High shading reported",reasonUnknown:"Important information is still unknown"});
+Object.assign(T.zh,{navBuilding:"建筑物评估",card9Title:"建筑物级太阳能适合度评估",card9Text:"分别评估仓库、办公室及生产楼，再决定是否推荐太阳能。",buildingTitle:"建筑物级太阳能适合度评估",buildingSub:"逐栋建筑独立评估。同一工业场地内的仓库、办公室及生产区域可能有不同的适合度。",buildingInputs:"建筑物安全与技术初步筛查",buildingHint:"修改每栋建筑的初步条件，然后运行评估。以下资料仅为演示假设。",buildingCol:"建筑物",hazardCol:"危险区域疑虑",roofCol:"屋顶状况",fireCol:"消防通道",electricalCol:"电气审查",shadeCol:"遮阴情况",warehouse:"仓库",office:"办公室大楼",productionBuilding:"生产大楼",yesOption:"有",noOption:"没有",unknownOption:"未知",roofPass:"已检查／初步合适",roofReview:"需要检查",roofFail:"不适合",clear:"畅通",blocked:"受阻",compliant:"已审查／符合要求",needsReview:"需要审查",lowShade:"低",highShade:"高",runBuilding:"运行建筑物评估",resetBuilding:"重置示例",buildingResults:"逐栋建筑建议",buildingDisclaimer:"仅供初步筛查，不是安全证书或安装许可。危险区域分类、结构承载能力、消防、电气设计、电网接入及安装方式必须由合资格专业人员评估。有危险区域疑虑，不代表其他独立建筑也必然不能安装太阳能。",potentiallySuitable:"初步可能适合",furtherAssessment:"需要进一步评估",notSuitable:"根据目前输入不适合",nextStepTechnical:"下一步：先取得合资格人员的结构、电气、消防安全及电网评估。",nextStepHazard:"下一步：确认危险区域分类，并取得针对现场的安全审查。",nextStepRoof:"下一步：先解决屋顶状况及结构承载能力问题。",nextStepFire:"下一步：审查消防通道及紧急应变安排。",nextStepElectrical:"下一步：取得合资格电气人员的审查。",nextStepShade:"下一步：进行太阳能发电量评估；严重遮阴可能影响项目可行性。",nextStepReady:"下一步：进入正式工程、安全及电网接入评估。",screeningOnly:"初步筛查结果",reasonHazard:"发现危险区域疑虑",reasonRoof:"屋顶状况尚未确认适合",reasonRoofFail:"屋顶被标记为不适合",reasonFire:"消防通道受阻或情况未知",reasonElectrical:"尚未确认电气合规性",reasonShade:"存在严重遮阴",reasonUnknown:"仍有重要资料未知"});
+Object.assign(T.ms,{navBuilding:"Penilaian Bangunan",card9Title:"Penilaian Kesesuaian Solar Mengikut Bangunan",card9Text:"Nilai gudang, pejabat dan bangunan pengeluaran secara berasingan sebelum mencadangkan Solar PV.",buildingTitle:"Penilaian Kesesuaian Solar Mengikut Bangunan",buildingSub:"Nilai setiap bangunan secara berasingan. Gudang, pejabat dan kawasan pengeluaran dalam satu tapak mungkin mempunyai tahap kesesuaian yang berbeza.",buildingInputs:"Saringan keselamatan dan teknikal bangunan",buildingHint:"Ubah keadaan awal setiap bangunan, kemudian jalankan penilaian. Input ini ialah andaian ilustrasi.",buildingCol:"Bangunan",hazardCol:"Risiko kawasan berbahaya",roofCol:"Keadaan bumbung",fireCol:"Akses kebakaran",electricalCol:"Semakan elektrik",shadeCol:"Teduhan",warehouse:"Gudang",office:"Bangunan Pejabat",productionBuilding:"Bangunan Pengeluaran",yesOption:"Ya",noOption:"Tidak",unknownOption:"Tidak diketahui",roofPass:"Diperiksa / sesuai",roofReview:"Perlu pemeriksaan",roofFail:"Tidak sesuai",clear:"Lapang",blocked:"Terhalang",compliant:"Disemak / mematuhi",needsReview:"Perlu semakan",lowShade:"Rendah",highShade:"Tinggi",runBuilding:"Jalankan penilaian bangunan",resetBuilding:"Tetapkan semula contoh",buildingResults:"Cadangan mengikut bangunan",buildingDisclaimer:"Saringan awal sahaja — bukan sijil keselamatan atau kebenaran pemasangan. Pengelasan kawasan berbahaya, kapasiti struktur, perlindungan kebakaran, reka bentuk elektrik, sambungan grid dan kaedah pemasangan mesti dinilai oleh profesional bertauliah. Risiko di satu kawasan tidak semestinya melarang solar pada setiap bangunan berasingan.",potentiallySuitable:"Berpotensi sesuai",furtherAssessment:"Penilaian lanjut diperlukan",notSuitable:"Tidak sesuai berdasarkan input semasa",nextStepTechnical:"Langkah seterusnya: dapatkan penilaian struktur, elektrik, keselamatan kebakaran dan grid oleh pihak berkelayakan.",nextStepHazard:"Langkah seterusnya: sahkan pengelasan kawasan berbahaya dan dapatkan semakan keselamatan khusus tapak.",nextStepRoof:"Langkah seterusnya: selesaikan isu keadaan bumbung dan kapasiti struktur.",nextStepFire:"Langkah seterusnya: semak akses kebakaran dan aturan kecemasan.",nextStepElectrical:"Langkah seterusnya: dapatkan semakan elektrik oleh pihak berkelayakan.",nextStepShade:"Langkah seterusnya: jalankan penilaian hasil solar; teduhan tinggi boleh menjejaskan daya maju.",nextStepReady:"Langkah seterusnya: teruskan kepada penilaian kejuruteraan, keselamatan dan sambungan grid rasmi.",screeningOnly:"Keputusan saringan",reasonHazard:"Risiko kawasan berbahaya dilaporkan",reasonRoof:"Keadaan bumbung belum disahkan sesuai",reasonRoofFail:"Bumbung ditandakan tidak sesuai",reasonFire:"Akses kebakaran terhalang atau tidak diketahui",reasonElectrical:"Pematuhan elektrik belum disahkan",reasonShade:"Teduhan tinggi dilaporkan",reasonUnknown:"Maklumat penting masih tidak diketahui"});
+
+let lang='en';
+const state={
+ industry:'Electronics',usage:80000,bill:40000,hours:16,roof:2000,budget:300000,
+ pv:320,solarDaily:998.4,covered:37.4,effRate:0.5,estCapex:300000,estAnnualSave:149760,
+ roi:{invest:300000,annual:143760,pay:2.09,roi:858.4,npv:1348900},
+ fin:{loan:270000,instalment:3816,netDiff:8164,totalInt:50550},
+ zone:{location:'Pasir Gudang',score:69.5,labelKey:'medium'},buildingAssessmentRan:false,approvedRoofArea:null,buildingResults:[]
+};
+
+function tr(k){return (T[lang]&&T[lang][k])||T.en[k]||k}
+const num=id=>Math.max(0,Number(document.getElementById(id).value)||0);
+const money=n=>'RM '+Number(n||0).toLocaleString('en-MY',{maximumFractionDigits:0});
+const fmt=n=>Number(n||0).toLocaleString('en-MY',{maximumFractionDigits:1});
+function result(label,value,sub='',cls=''){return `<div class="result ${cls}"><span>${label}</span><b>${value}</b>${sub?`<small>${sub}</small>`:''}</div>`}
+
+function applyLang(){
+ document.documentElement.lang=lang==='zh'?'zh-CN':lang==='ms'?'ms':'en';
+ document.querySelectorAll('[data-i]').forEach(el=>el.textContent=tr(el.dataset.i));
+ document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
+ calculateMatcher(false);calculateIndustrialSolar();calculateROI();calculateFinance();calculateZone();calculateAudit();calculateCarbon();if(!meterSeries.length)loadSyntheticLoad();else renderMeter();buildActionPlan();buildReport();assessBuildingSuitability();
+}
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;applyLang()}));
+
+function go(page){
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+ window.scrollTo({top:0,behavior:'smooth'});
+ if(page==='report')buildReport();
+}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+
+function updateOverviewCards(){
+ document.getElementById('ovUsage').textContent=Number(state.usage).toLocaleString('en-MY')+' kWh';
+ document.getElementById('ovBill').textContent=money(state.bill);
+ document.getElementById('ovHours').textContent=state.hours+' h/day';
+ document.getElementById('ovBudget').textContent=money(state.budget);
+ document.getElementById('ovTariff').textContent='Avg. RM '+state.effRate.toFixed(2)+' / kWh';
+ document.getElementById('ovIndustry').textContent=state.industry;
+ document.getElementById('ovRoof').textContent=Number(state.roof).toLocaleString('en-MY')+' m² roof';
+ document.getElementById('ovLocation').textContent=state.zone.location;
+}
+
+function assessBuildingSuitability(){
+ const buildings=[{name:tr('warehouse'),prefix:'wh'},{name:tr('office'),prefix:'of'},{name:tr('productionBuilding'),prefix:'pr'}];
+ let approvedArea=0;const summary=[];
+ const cards=buildings.map(b=>{
+  const v=id=>document.getElementById(b.prefix+id).value;
+  const hazard=v('Hazard'),roof=v('Roof'),fire=v('Fire'),electrical=v('Electrical'),shade=v('Shade');
+  const area=Math.max(0,Number(v('Area'))||0),reasons=[];
+  if(hazard==='yes')reasons.push(tr('reasonHazard'));
+  if(roof==='fail')reasons.push(tr('reasonRoofFail'));else if(roof!=='pass')reasons.push(tr('reasonRoof'));
+  if(fire!=='clear')reasons.push(tr('reasonFire'));
+  if(electrical!=='compliant')reasons.push(tr('reasonElectrical'));
+  if(shade==='high')reasons.push(tr('reasonShade'));
+  if(hazard==='unknown'||fire==='unknown'||electrical==='unknown')reasons.push(tr('reasonUnknown'));
+  const hardStop=roof==='fail';
+  const fullyClear=hazard==='no'&&roof==='pass'&&fire==='clear'&&electrical==='compliant'&&shade==='low';
+  const status=hardStop?tr('notSuitable'):(fullyClear?tr('potentiallySuitable'):tr('furtherAssessment'));
+  if(fullyClear)approvedArea+=area;
+  let next=tr('nextStepTechnical');
+  if(hazard==='yes')next=tr('nextStepHazard');else if(roof!=='pass')next=tr('nextStepRoof');else if(fire!=='clear')next=tr('nextStepFire');else if(electrical!=='compliant')next=tr('nextStepElectrical');else if(shade==='high')next=tr('nextStepShade');else if(fullyClear)next=tr('nextStepReady');
+  summary.push({name:b.name,status,area,approved:fullyClear});
+  return `<div class="result ${fullyClear?'good':'warn'}"><span>${b.name} · ${tr('screeningOnly')}</span><b style="font-size:16px">${status}</b><small>${reasons.length?reasons.join(' · '):tr('nextStepReady')}</small><small>Roof area: ${fmt(area)} m² · ${fullyClear?'Included in preliminary eligible area':'Not included in preliminary eligible area'}</small><small style="margin-top:8px">${next}</small></div>`;
+ }).join('');
+ state.buildingAssessmentRan=true;state.approvedRoofArea=approvedArea;state.buildingResults=summary;
+ const target=document.getElementById('buildingResults');if(target)target.innerHTML=cards+result('Preliminarily cleared roof area',fmt(approvedArea)+' m²','Only buildings with all screening fields marked clear are included. Professional approval is still required.');
+ const sync=document.getElementById('buildingSolarSync');if(sync)sync.textContent='Solar calculator roof area source: '+fmt(approvedArea)+' m² from preliminarily cleared buildings.';
+ calculateIndustrialSolar();buildActionPlan();buildReport();
+}
+function resetBuildingAssessment(){
+ const defaults={whArea:5000,ofArea:1000,prArea:3000,whHazard:'yes',whRoof:'pass',whFire:'clear',whElectrical:'review',whShade:'low',ofHazard:'no',ofRoof:'pass',ofFire:'clear',ofElectrical:'compliant',ofShade:'low',prHazard:'yes',prRoof:'review',prFire:'unknown',prElectrical:'review',prShade:'low'};
+ Object.entries(defaults).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.value=value;});assessBuildingSuitability();
+}
+document.querySelectorAll('#building select, #building input[type=number]').forEach(el=>el.addEventListener('change',assessBuildingSuitability));
+
+function setSolarPreset(){const v=document.getElementById('solarPreset').value;const custom=document.getElementById('solarCustomSize');if(v!=='custom')custom.value=v;calculateIndustrialSolar();}
+function toggleBatteryFields(){const on=document.getElementById('batteryEnabled').value==='yes';document.getElementById('batteryCapacityField').style.opacity=on?'1':'.48';document.getElementById('batteryCapacity').disabled=!on;const method=document.getElementById('solarFinanceMethod').value;document.getElementById('solarLoanRateField').style.display=method==='loan'?'block':'none';document.getElementById('solarLoanTermField').style.display=method==='loan'?'block':'none';const leaseField=document.getElementById('leaseShareField');if(leaseField)leaseField.style.display=method==='lease'?'block':'none';}
+function calculateIndustrialSolar(){
+ const usage=Math.max(1,num('usage')),bill=num('bill'),profileRoof=num('roof');
+ const roof=state.buildingAssessmentRan?state.approvedRoofArea:profileRoof;
+ const roofKw=roof*.16,requested=Math.max(0,num('solarCustomSize')),systemKw=Math.min(requested,roofKw);
+ const sun=Math.max(0,Math.min(8,num('solarSunHours'))),pr=Math.max(0,Math.min(1,num('solarPR')));
+ const generation=systemKw*sun*pr*30;
+ const daytime=usage*(Math.max(0,Math.min(100,num('daytimeShare')))/100);
+ const night=Math.max(0,usage-daytime);
+ const direct=Math.min(generation,daytime);
+ const surplus=Math.max(0,generation-direct);
+ const batteryOn=document.getElementById('batteryEnabled').value==='yes';
+ const enteredBatteryCapacity=Math.max(0,num('batteryCapacity'));
+ const battCapacity=batteryOn?enteredBatteryCapacity:0;
+ const batteryShiftPotential=Math.min(surplus,enteredBatteryCapacity*.90*30,night);
+ const shifted=batteryOn?batteryShiftPotential:0;
+ const selfUse=Math.min(usage,direct+shifted);
+ const exported=Math.max(0,generation-direct-shifted);
+ const tariff=usage>0?Math.max(0,bill)/usage:0;
+ const savings=selfUse*tariff;
+ const exportCredit=exported*Math.max(0,num('exportRate'));
+ const monthlyBenefit=savings+exportCredit;
+ const pvCost=systemKw*Math.max(0,num('solarCostPerKw'));
+ const batteryUnitCost=Math.max(0,num('batteryCostPerKwh'));
+ const batteryCapex=enteredBatteryCapacity*batteryUnitCost;
+ const cost=pvCost+(batteryOn?batteryCapex:0);
+ const annualOM=Math.max(0,num('solarOM'));
+ const annualNet=monthlyBenefit*12-annualOM;
+ const payback=annualNet>0?cost/annualNet:Infinity;
+ const roi25=cost>0?((annualNet*25-cost)/cost)*100:0;
+ const method=document.getElementById('solarFinanceMethod').value;
+ const rate=Math.max(0,num('solarLoanRate'))/1200,term=Math.max(1,Math.min(25,num('solarLoanTerm')))*12;
+ const loanPayment=method==='loan'?(rate===0?cost/term:cost*rate/(1-Math.pow(1+rate,-term))):0;
+ const leaseShare=Math.max(0,Math.min(100,num('leaseShare')))/100;
+ const leasePayment=method==='lease'?monthlyBenefit*leaseShare:0;
+ const netMonthly=monthlyBenefit-annualOM/12-loanPayment-leasePayment;
+ const roofLimited=requested>roofKw;
+ const fmtRM=n=>'RM '+Number(n||0).toLocaleString('en-MY',{maximumFractionDigits:2});
+ const val=n=>Number(n||0).toLocaleString('en-MY',{maximumFractionDigits:1});
+ const out=document.getElementById('industrialSolarResults');
+ out.innerHTML=result(tr('solarMonthlyGen'),val(generation)+' kWh',val(systemKw)+' kWp × '+val(sun)+' peak sun hours × '+pr+' × 30')+
+ result(tr('solarSelfUse'),val(selfUse)+' kWh',tr('solarSavings')+': '+fmtRM(savings))+
+ result(tr('selfConsumptionRatio'),val(generation>0?selfUse/generation*100:0)+'%','Self-consumed energy ÷ solar generation')+
+ result(tr('solarDemandShare'),val(usage>0?selfUse/usage*100:0)+'%','Self-consumed solar energy ÷ monthly demand')+
+ result(tr('batteryShifted'),val(shifted)+' kWh/month',batteryOn?'Illustrative storage estimate':'Battery disabled')+
+ result(tr('solarExport'),val(exported)+' kWh',tr('solarExportCredit')+': '+fmtRM(exportCredit))+
+ result(tr('solarTotalBenefit'),fmtRM(monthlyBenefit),'Self-consumption savings + export credit','good')+
+ result(tr('solarSystemCost'),fmtRM(cost),fmtRM(pvCost)+' PV'+(batteryOn?' + '+fmtRM(batteryCapex)+' BESS':''))+
+ result(tr('solarPayback'),Number.isFinite(payback)?val(payback)+' years':'—',tr('solar25Roi')+': '+val(roi25)+'%')+
+ (method==='cash'?'':result(tr('solarLoanPayment'),method==='loan'?fmtRM(loanPayment):fmtRM(leasePayment),method==='loan'?tr('greenLoanMethod'):tr('leaseMethod')))+
+ result(tr('solarNetCash'),fmtRM(netMonthly),tr('solarTotalBenefit')+' − O&M − financing');
+ const max=Math.max(1,generation);
+ const pvOnlySelf=Math.min(usage,direct),pvOnlyExport=Math.max(0,generation-pvOnlySelf),pvOnlyBenefit=pvOnlySelf*tariff+pvOnlyExport*Math.max(0,num('exportRate'));
+ const pvOnlyNet=pvOnlyBenefit*12-annualOM,pvOnlyPay= pvOnlyNet>0&&pvCost>0?pvCost/pvOnlyNet:Infinity;
+ const battSelf=Math.min(usage,direct+batteryShiftPotential),battExport=Math.max(0,generation-direct-batteryShiftPotential),battBenefit=battSelf*tariff+battExport*Math.max(0,num('exportRate'));
+ const battScenarioCost=pvCost+batteryCapex;
+ const battNet=battBenefit*12-annualOM,battPay=battNet>0&&battScenarioCost>0?battScenarioCost/battNet:Infinity;
+ const scenarioRows=document.getElementById('solarScenarioRows');if(scenarioRows)scenarioRows.innerHTML='<tr><td><strong>Solar PV only</strong></td><td>'+val(pvOnlySelf)+' kWh</td><td>'+val(pvOnlyExport)+' kWh</td><td>'+fmtRM(pvOnlyBenefit)+'</td><td>'+fmtRM(pvCost)+'</td><td>'+(Number.isFinite(pvOnlyPay)?val(pvOnlyPay)+' years':'—')+'</td></tr><tr><td><strong>Solar PV + BESS</strong></td><td>'+val(battSelf)+' kWh</td><td>'+val(battExport)+' kWh</td><td>'+fmtRM(battBenefit)+'</td><td>'+fmtRM(battScenarioCost)+'</td><td>'+(Number.isFinite(battPay)?val(battPay)+' years':'—')+'</td></tr>';
+ document.getElementById('industrialSolarViz').innerHTML='<div class="viz-row"><div class="viz-head"><b>'+tr('solarSelfUse')+'</b><span>'+val(selfUse)+' kWh</span></div><div class="bar"><i style="width:'+Math.min(100,selfUse/max*100)+'%"></i></div></div><div class="viz-row"><div class="viz-head"><b>'+tr('solarExport')+'</b><span>'+val(exported)+' kWh</span></div><div class="bar"><i style="width:'+Math.min(100,exported/max*100)+'%"></i></div></div>';
+ const notes=[];if(state.buildingAssessmentRan)notes.push('Building screening applied: '+fmt(roof)+' m² preliminarily cleared roof area.');if(roofLimited)notes.push(tr('solarRoofLimit'));if(roofKw<=0)notes.push('No preliminarily cleared roof area is available for this calculation. Assess alternative energy pathways or complete the building review first.');if(batteryOn)notes.push(tr('solarBatteryShift'));notes.push(tr('solarCalcNote'));
+ document.getElementById('industrialSolarNote').textContent=notes.join(' ');
+ toggleBatteryFields();
+ // Share the industrial calculator's estimates with the ROI and financing modules.
+ if(document.getElementById('install')){document.getElementById('install').value=Math.round(cost);document.getElementById('annualSave').value=Math.round(monthlyBenefit*12);document.getElementById('maint').value=Math.round(annualOM);calculateROI();}
+ if(document.getElementById('projectCost')){document.getElementById('projectCost').value=Math.round(cost);document.getElementById('monthlySavings').value=Math.round(monthlyBenefit);document.getElementById('monthlyMaint').value=Math.round(annualOM/12);calculateFinance();}
+ state.solarCalc={systemKw,generation,selfUse,exported,savings,exportCredit,monthlyBenefit,cost,payback,roi25,netMonthly};
+}
+function resetIndustrialSolar(){[['daytimeShare',60],['solarCustomSize',50],['solarCostPerKw',3500],['exportRate',.10],['solarSunHours',4],['solarPR',.78],['batteryCapacity',100],['batteryCostPerKwh',1800],['solarLoanRate',4.5],['solarLoanTerm',10],['solarOM',2000],['leaseShare',85]].forEach(([id,v])=>document.getElementById(id).value=v);document.getElementById('solarPreset').value='50';document.getElementById('batteryEnabled').value='no';document.getElementById('solarFinanceMethod').value='cash';document.getElementById('daytimeShareOut').textContent='60%';toggleBatteryFields();calculateIndustrialSolar();}
+
+function calculateMatcher(propagate=true){
+ state.industry=document.getElementById('industry').value;
+ state.usage=Math.max(1,num('usage'));
+ state.bill=num('bill');
+ state.hours=Math.min(24,Math.max(1,num('hours')));
+ state.roof=num('roof');
+ state.budget=num('budgetInput');
+
+ const pv=state.roof*0.16;
+ const sun=4.0,pr=0.78;
+ const solarDaily=pv*sun*pr;
+ const dailyNeed=state.usage/30;
+ const covered=Math.min(100,(solarDaily/Math.max(1,dailyNeed))*100);
+ const effRate=state.bill>0?(state.bill/state.usage):0.50;
+ const estCapex=Math.round(pv*3500);
+ const annualSolarKwh=solarDaily*300; // conservative 300 operational/net-offset days
+ const estAnnualSave=Math.round(annualSolarKwh*effRate);
+
+ state.pv=pv;state.solarDaily=solarDaily;state.covered=covered;state.effRate=effRate;
+ state.estCapex=estCapex;state.estAnnualSave=estAnnualSave;
+
+ const rows=[
+  [tr('solar'),fmt(solarDaily)+' kWh '+tr('daily'),tr('solarNote')+fmt(pv)+' kWp ('+fmt(covered)+'% '+tr('loadCoverage')+')'],
+  [tr('bess'),fmt(solarDaily*0.88)+' kWh '+tr('daily'),tr('bessNote')],
+  [tr('biomass'),tr('unknown'),tr('biomassNote')]
+ ];
+ document.getElementById('energyRows').innerHTML=rows.map(r=>`<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+ document.getElementById('matcherResults').innerHTML=
+  result(tr('generation'),fmt(solarDaily)+' kWh'+tr('daily'),tr('roofCapacity')+': '+fmt(pv)+' kWp')+
+  result(tr('loadCoverage'),fmt(covered)+'%',tr('effTariff')+': RM '+effRate.toFixed(2)+'/kWh')+
+  result(tr('budgetFit'),state.budget>=estCapex?tr('yes'):tr('no'),'Est. PV CapEx: '+money(estCapex),state.budget>=estCapex?'':'warn');
+
+ const indKeyMap={
+  'Electronics':'ind_Electronics',
+  'Food processing':'ind_Food',
+  'Metal fabrication':'ind_Metal',
+  'Chemical manufacturing':'ind_Chemical',
+  'Logistics / warehousing':'ind_Logistics'
+ };
+ document.getElementById('industryInsight').textContent=tr(indKeyMap[state.industry]||'ind_Electronics');
+
+ if(propagate){
+  const syncedCapex=Math.max(10000,estCapex||state.budget);
+  document.getElementById('install').value=syncedCapex;
+  document.getElementById('annualSave').value=estAnnualSave;
+  document.getElementById('projectCost').value=syncedCapex;
+  document.getElementById('down').value=Math.round(syncedCapex*0.10);
+  document.getElementById('monthlySavings').value=Math.round(estAnnualSave/12);
+  document.getElementById('siteArea').value=state.roof;
+  const demandSel=document.getElementById('demandLevel');
+  demandSel.value=state.usage>=120000?'90':state.usage>=50000?'70':'45';
+  calculateROI();calculateFinance();calculateZone();
+ }
+ calculateIndustrialSolar();
+ updateOverviewCards();calculateAudit();calculateCarbon();buildActionPlan();buildReport();
+}
+
+function syncFromMatcher(){calculateMatcher(true);calculateIndustrialSolar()}
+
+function calculateROI(){
+ const cost=Math.max(1,num('install'));
+ const baseSavings=num('annualSave');
+ const tChange=Number(document.getElementById('tariffChange').value||0);
+ const savings=baseSavings*(1+tChange/100);
+ const maint=num('maint');
+ const inc=Math.min(cost,num('incentive'));
+ const years=Math.max(1,num('lifetime'));
+ const rate=num('discount')/100;
+
+ const invest=cost-inc;
+ const annual=Math.max(0,savings-maint);
+ const pay=annual>0?invest/annual:Infinity;
+ const cumNet=annual*years-invest;
+ const roi=invest>0?(cumNet/invest)*100:0;
+ let npv=-invest;for(let t=1;t<=years;t++)npv+=annual/Math.pow(1+rate,t);
+
+ state.roi={invest,annual,pay,roi,npv};
+
+ document.getElementById('roiResults').innerHTML=
+  result(tr('netInvestment'),money(invest))+
+  result(tr('annualNet'),money(annual),tChange!==0?`Base: ${money(baseSavings)} (${tChange>0?'+':''}${tChange}%)`:'')+
+  result(tr('payback'),isFinite(pay)?fmt(pay)+' yrs':'N/A')+
+  result(tr('roi'),fmt(roi)+'%')+
+  result(tr('npv'),money(npv),'',npv<0?'warn':'');
+
+ const totalCum=Math.max(0,annual*years);
+ const maxBar=Math.max(1,invest,totalCum);
+ document.getElementById('roiViz').innerHTML=`
+  <div class="viz-row"><div class="viz-head"><b>${tr('vizNetInv')}</b><span>${money(invest)}</span></div><div class="bar gold"><i style="width:${(invest/maxBar)*100}%"></i></div></div>
+  <div class="viz-row"><div class="viz-head"><b>${tr('vizCumNet')} (${years} yrs)</b><span>${money(totalCum)}</span></div><div class="bar"><i style="width:${(totalCum/maxBar)*100}%"></i></div></div>`;
+ buildReport();
+}
+function resetROI(){[['install',300000],['annualSave',149760],['maint',6000],['incentive',0],['tariffChange',0],['lifetime',20],['discount',6]].forEach(([i,v])=>document.getElementById(i).value=v);calculateROI()}
+
+function calculateFinance(){
+ const cost=Math.max(1,num('projectCost'));
+ const down=Math.min(cost,num('down'));
+ const p=cost-down;
+ const rate=num('rate')/1200;
+ const n=Math.max(1,num('term')*12);
+ const saving=num('monthlySavings');
+ const maint=num('monthlyMaint');
+
+ const pay=rate===0?p/n:p*rate/(1-Math.pow(1+rate,-n));
+ const outflow=pay+maint;
+ const diff=saving-outflow;
+ const total=pay*n-p;
+
+ state.fin={loan:p,instalment:pay,netDiff:diff,totalInt:total};
+
+ document.getElementById('financeResultsBox').innerHTML=
+  result(tr('loanAmount'),money(p))+
+  result(tr('instalment'),money(pay))+
+  result(tr('netDifference'),(diff>=0?'+':'')+money(diff),'',diff<0?'warn':'')+
+  result(tr('totalInterest'),money(total));
+
+ const maxBar=Math.max(1,saving,outflow);
+ document.getElementById('financeViz').innerHTML=`
+  <div class="viz-row"><div class="viz-head"><b>${tr('vizMonthlySav')}</b><span>${money(saving)}</span></div><div class="bar"><i style="width:${(saving/maxBar)*100}%"></i></div></div>
+  <div class="viz-row"><div class="viz-head"><b>${tr('vizMonthlyOut')}</b><span>${money(outflow)}</span></div><div class="bar ${diff<0?'red':'gold'}"><i style="width:${(outflow/maxBar)*100}%"></i></div></div>`;
+
+ const alertEl=document.getElementById('financeAlert');
+ if(diff>=0){
+  alertEl.className='note goodnote';
+  alertEl.textContent=tr('cashflowPos');
+ }else{
+  alertEl.className='note warnnote';
+  alertEl.textContent=tr('cashflowNeg')+money(Math.abs(diff))+' / mo.';
+ }
+ buildReport();
+}
+function resetFinance(){[['projectCost',300000],['down',30000],['rate',5],['term',7],['monthlySavings',12480],['monthlyMaint',500]].forEach(([i,v])=>document.getElementById(i).value=v);calculateFinance()}
+
+function calculateZone(){
+ const loc=document.getElementById('location').value;
+ const demand=num('demandLevel');
+ const site=Math.min(100,num('siteSuit'));
+ const solar=Math.min(100,num('solarPotential'));
+ const infra=Math.min(100,num('infra'));
+ const fin=Math.min(100,num('financialFit'));
+ const score=demand*.25+site*.25+solar*.2+infra*.15+fin*.15;
+ const labelKey=score>=75?'high':score>=55?'medium':'low';
+
+ state.zone={location:loc,score,labelKey};
+
+ document.getElementById('zoneResultsBox').innerHTML=result(tr('overall'),fmt(score)+'/100')+result(tr('classification'),tr(labelKey))+result(tr('location'),loc);
+ const bars=[[tr('energyDemand'),demand],[tr('site'),site],[tr('solar'),solar],[tr('infrastructure'),infra],[tr('financial'),fin]];
+ document.getElementById('zoneBars').innerHTML=bars.map(([l,v])=>`<div style="margin-top:14px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><b>${l}</b><span>${v}/100</span></div><div class="bar"><i style="width:${v}%"></i></div></div>`).join('');
+ updateOverviewCards();buildReport();
+}
+function resetZone(){document.getElementById('location').value='Pasir Gudang';[['siteArea',2000],['demandLevel',70],['siteSuit',80],['solarPotential',75],['infra',50],['financialFit',65]].forEach(([i,v])=>document.getElementById(i).value=v);calculateZone()}
+
+// V5: transparent screening calculations and browser-local CSV analysis
+let meterSeries=[];let meterSource='synthetic';
+function calculateAudit(){
+ const peak=Math.max(0,num('peakLoad'));const monthly=Math.max(1,state.usage);const annual=monthly*12;const loadFactor=peak>0?(monthly/(30*24*peak))*100:0;const units=Math.max(1,num('production'));const intensity=monthly/units;const savingRate=Math.min(40,num('targetSaving'));const annualSaving=state.bill*12*savingRate/100;
+ document.getElementById('auditResultsBox').innerHTML=result(tr('monthlyIntensity'),fmt(intensity)+' kWh/unit','Monthly electricity / production')+result(tr('loadFactor'),fmt(Math.min(100,loadFactor))+'%','Monthly energy / estimated peak capacity')+result(tr('savingPotential'),money(annualSaving),'Illustrative '+savingRate+'% opportunity')+result('Annual electricity',fmt(annual)+' kWh');
+ buildActionPlan();
+}
+function calculateCarbon(){
+ const factor=num('gridFactor');const target=Math.min(100,num('reductionTarget'));const share=Math.min(100,num('renewableShare'));const annualKwh=state.usage*12;const baseline=annualKwh*factor/1000;const afterTarget=baseline*(1-target/100);const renewableAvoided=baseline*share/100;
+ document.getElementById('carbonResultsBox').innerHTML=result(tr('baselineEmissions'),fmt(baseline)+' tCO₂e/yr','Purchased electricity only')+result(tr('targetEmissions'),fmt(afterTarget)+' tCO₂e/yr',target+'% target scenario')+result(tr('renewableReduction'),fmt(renewableAvoided)+' tCO₂e/yr',share+'% renewable share assumption');
+ document.getElementById('carbonBars').innerHTML='<div class="viz-row"><div class="viz-head"><b>Baseline</b><span>'+fmt(baseline)+' tCO₂e</span></div><div class="bar gold"><i style="width:100%"></i></div></div><div class="viz-row"><div class="viz-head"><b>After target</b><span>'+fmt(afterTarget)+' tCO₂e</span></div><div class="bar"><i style="width:'+(baseline?afterTarget/baseline*100:0)+'%"></i></div></div>';
+ buildReport();
+}
+function renderMeter(){
+ const vals=meterSeries.map(x=>x.value).filter(v=>Number.isFinite(v)&&v>=0);if(!vals.length)return;
+ const total=vals.reduce((a,b)=>a+b,0),avg=total/vals.length,peak=Math.max(...vals),forecast=state.usage;
+ document.getElementById('monitorResults').innerHTML=result(tr('dataPoints'),vals.length,meterSource==='synthetic'?tr('sampleProfile'):tr('actualData'))+result(tr('averageLoad'),fmt(avg)+' kWh')+result(tr('peakInterval'),fmt(peak)+' kWh')+result(tr('forecast30'),fmt(forecast)+' kWh','Baseline-based indicative forecast');
+ const max=Math.max(1,peak);document.getElementById('loadChart').innerHTML=vals.slice(0,48).map((v,i)=>'<div class="col" title="'+fmt(v)+' kWh"><i style="height:'+Math.max(2,v/max*100)+'%"></i><small>'+(i%4===0?i:'')+'</small></div>').join('');
+}
+function loadSyntheticLoad(){const shape=[.48,.42,.38,.36,.38,.45,.62,.78,.9,.96,.98,.94,.9,.92,.95,.98,.96,.9,.82,.74,.68,.62,.56,.5];const daily=state.usage/30;meterSeries=shape.map((f,i)=>({label:String(i).padStart(2,'0')+':00',value:daily*f/shape.reduce((a,b)=>a+b,0)}));meterSource='synthetic';document.getElementById('meterStatus').textContent=tr('sampleProfile')+' · 24 hourly points';renderMeter();}
+function parseMeterCsv(text){const lines=text.trim().split(/\r?\n/).filter(Boolean);if(lines.length<2)throw new Error('CSV needs a header and at least one data row.');const headers=lines[0].split(',').map(x=>x.trim().replace(/^"|"$/g,'').toLowerCase());let idx=headers.findIndex(x=>['kwh','energy_kwh','consumption','usage'].includes(x));if(idx<0)idx=headers.findIndex(x=>x.includes('kwh'));if(idx<0)throw new Error('Could not find a kWh column.');const parsed=[];for(const line of lines.slice(1)){const cols=line.split(',');const v=Number((cols[idx]||'').replace(/"/g,'').trim());if(Number.isFinite(v)&&v>=0)parsed.push({label:cols[0]||'',value:v});}if(!parsed.length)throw new Error('No valid non-negative kWh values found.');return parsed;}
+document.getElementById('loadCsvBtn').addEventListener('click',()=>{const f=document.getElementById('meterCsv').files[0];if(!f){document.getElementById('meterStatus').textContent='Choose a CSV file first.';return;}const reader=new FileReader();reader.onload=()=>{try{meterSeries=parseMeterCsv(reader.result);meterSource='csv';document.getElementById('meterStatus').textContent='Imported '+meterSeries.length+' readings from '+f.name;renderMeter();}catch(e){document.getElementById('meterStatus').textContent='CSV error: '+e.message;}};reader.onerror=()=>document.getElementById('meterStatus').textContent='Unable to read this file.';reader.readAsText(f);});
+function runPolicyChecklist(){
+ const business=document.getElementById('policyBusiness').value,project=document.getElementById('policyProject').value,capacity=Math.max(0,Number(document.getElementById('policyCapacity').value)||0),location=document.getElementById('policyLocation').value.trim()||'Not specified';
+ const docs=['Latest electricity bills and account details','Interval load data (where available)','Site plan and proposed installation location','Roof structural assessment (for rooftop projects)','Electrical single-line diagram and connection details','Hazardous-area / fire-safety assessment where relevant','Project quotation and financial assumptions'];
+ const extra=project.includes('Battery')?['Battery technical specifications and operating strategy']:[];
+ const list=[...docs,...extra];
+ document.getElementById('policyChecklist').innerHTML=result('Business / 企业类型',business)+result('Project / 项目类型',project)+result('Capacity / 预计容量',fmt(capacity)+' kWp')+result('Location / 地点',location)+'<div class="note warnnote">Preliminary document checklist only. It does not confirm eligibility for Solar ATAP, SELCO, grants, tax incentives or financing. Feasibility Group must verify current official requirements before publishing a policy conclusion.</div><ul>'+list.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+}
+
+function buildActionPlan(){
+ const tasks=[['actionMeter','actionMeter'],['actionAudit','actionAudit'],['actionSolar','actionSolar'],['actionCarbon','actionCarbon'],['actionFinance','actionFinance'],['actionGrid','actionGrid']];
+ if(state.buildingAssessmentRan&&state.approvedRoofArea===0)tasks.push(['actionAltEnergy','actionAltEnergy']);
+ if(state.buildingAssessmentRan&&state.approvedRoofArea>0)tasks.push(['actionBuilding','actionBuilding']);
+ tasks.push(['actionPolicy','actionPolicy']);
+ if(state.hours>=18)tasks.push(['actionStorage','actionStorage']);if(state.industry==='Food processing')tasks.push(['actionBiomass','actionBiomass']);
+ document.getElementById('actionRecommendations').innerHTML=tasks.map(([key,id],i)=>'<label class="checkrow"><input type="checkbox"><span><b>'+(i+1)+'.</b> '+tr(id)+'</span></label>').join('');
+ const gates=[["1. Screening","Company bills, roof/site details, interval data","Facility / energy manager"],["2. Feasibility","Structural, electrical, yield and grid studies","Qualified engineer / installer"],["3. Commercial review","Comparable quotations, cash flow and financing terms","Finance / procurement"],["4. Approval & delivery","Permits, utility approvals, contracts and safety plan","Project owner / licensed parties"],["5. Measurement & verification","Metered generation, savings and emissions data","Operations / ESG team"]];
+ document.getElementById('gateRows').innerHTML=gates.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('');
+}
+
+function buildReport(){
+ const rows=[
+  [tr('card1Title'),tr('card1Text')],
+  [tr('card2Title'),tr('card2Text')],
+  [tr('card3Title'),tr('card3Text')],
+  [tr('card4Title'),tr('card4Text')],
+  [tr('card5Title'),tr('card5Text')],
+  [tr('card6Title'),tr('card6Text')],
+  [tr('card7Title'),tr('card7Text')],
+  [tr('card8Title'),tr('card8Text')],
+  [tr('card9Title'),tr('card9Text')]
+ ];
+ const tb=document.getElementById('reportRows');
+ if(tb)tb.innerHTML=rows.map(r=>`<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td><span class="tag">${tr('simulated')}</span></td></tr>`).join('');
+
+ const rs=document.getElementById('reportStats');
+ if(rs)rs.innerHTML=
+  result(tr('industry'),state.industry,state.zone.location)+
+  result(tr('monthlyUsage'),Number(state.usage).toLocaleString('en-MY')+' kWh',money(state.bill)+' / mo')+
+  result(tr('budget'),money(state.budget),Number(state.roof).toLocaleString('en-MY')+' m² total roof')+(state.buildingAssessmentRan?result('Preliminarily cleared roof area',fmt(state.approvedRoofArea)+' m²','Building-level screening; professional approval required'):'');
+
+ const rl=document.getElementById('reportLiveResults');
+ if(rl)rl.innerHTML=
+  result(tr('roofCapacity'),fmt(state.pv)+' kWp',fmt(state.solarDaily)+' kWh'+tr('daily')+' ('+fmt(state.covered)+'%)')+
+  result(tr('payback'),isFinite(state.roi.pay)?fmt(state.roi.pay)+' yrs':'N/A','NPV: '+money(state.roi.npv))+
+  result(tr('netDifference'),(state.fin.netDiff>=0?'+':'')+money(state.fin.netDiff)+'/mo',tr('overall')+': '+fmt(state.zone.score)+'/100')+(state.buildingAssessmentRan?result('Building-screened roof area',fmt(state.approvedRoofArea)+' m²'):'')+result(tr('baselineEmissions'),fmt(state.usage*12*num('gridFactor')/1000)+' tCO₂e/yr','Illustrative factor');
+}
+
+function resetAll(){
+ state.buildingAssessmentRan=false;state.approvedRoofArea=null;
+ document.getElementById('industry').value='Electronics';
+ [['usage',80000],['bill',40000],['hours',16],['roof',2000],['budgetInput',300000]].forEach(([i,v])=>document.getElementById(i).value=v);
+ resetZone();
+ calculateMatcher(true);
+ resetROI();
+ resetFinance();
+ resetIndustrialSolar();
+}
+
+// V4/V5 profile tools
+const editableIds=['industry','usage','bill','hours','roof','budgetInput','install','annualSave','maint','incentive','tariffChange','lifetime','discount','projectCost','down','rate','term','monthlySavings','monthlyMaint','location','siteArea','demandLevel','siteSuit','solarPotential','infra','financialFit','peakLoad','production','targetSaving','gridFactor','reductionTarget','renewableShare','whArea','ofArea','prArea','whHazard','whRoof','whFire','whElectrical','whShade','ofHazard','ofRoof','ofFire','ofElectrical','ofShade','prHazard','prRoof','prFire','prElectrical','prShade','daytimeShare','solarPreset','solarCustomSize','solarCostPerKw','exportRate','solarSunHours','solarPR','batteryEnabled','batteryCapacity','batteryCostPerKwh','solarFinanceMethod','solarLoanRate','solarLoanTerm','solarOM','leaseShare'];
+const PROFILE_KEY='johorEnergyDemoInputs';
+function setSaveStatus(message,error=false){const el=document.getElementById('saveStatus');if(el){el.textContent=message;el.style.color=error?'#a93226':'var(--muted)';}}
+function collectProfile(){const inputs={};editableIds.forEach(id=>{const el=document.getElementById(id);if(el)inputs[id]=el.value;});return {schemaVersion:1,app:'Johor Industrial Energy Intelligence',savedAt:new Date().toISOString(),inputs};}
+function applyProfile(data){
+ const values=data&&data.inputs?data.inputs:data;
+ if(!values||typeof values!=='object')throw new Error('Invalid profile format.');
+ editableIds.forEach(id=>{const el=document.getElementById(id);if(!el||!Object.prototype.hasOwnProperty.call(values,id))return;const v=String(values[id]);if(el.tagName==='SELECT'){if([...el.options].some(o=>o.value===v||o.text===v))el.value=v;}else if(v.trim()!==''&&Number.isFinite(Number(v)))el.value=v;});
+ calculateMatcher(false);calculateIndustrialSolar();calculateROI();calculateFinance();calculateZone();calculateAudit();calculateCarbon();buildActionPlan();saveProfileNow();
+}
+function saveProfileNow(){try{localStorage.setItem(PROFILE_KEY,JSON.stringify(collectProfile().inputs));setSaveStatus('Profile saved on this device ✓');}catch(e){setSaveStatus('Could not save in this browser.',true);}}
+function downloadBlob(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function exportProfile(){downloadBlob('johor-energy-profile-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(collectProfile(),null,2),'application/json');setSaveStatus('Profile exported ✓');}
+function importProfileFile(file){if(!file)return;const r=new FileReader();r.onload=()=>{try{applyProfile(JSON.parse(r.result));setSaveStatus('Profile imported and recalculated ✓');}catch(e){setSaveStatus('Import failed: '+e.message,true);}};r.onerror=()=>setSaveStatus('Could not read file.',true);r.readAsText(file);}
+document.getElementById('saveProfileBtn').addEventListener('click',saveProfileNow);
+document.getElementById('exportDataBtn').addEventListener('click',exportProfile);
+document.getElementById('importDataBtn').addEventListener('click',()=>document.getElementById('importDataFile').click());
+document.getElementById('importDataFile').addEventListener('change',e=>{importProfileFile(e.target.files[0]);e.target.value='';});
+document.getElementById('sampleDataBtn').addEventListener('click',()=>{
+ resetAll();document.getElementById('industry').value='Food processing';document.getElementById('usage').value=125000;document.getElementById('bill').value=68750;document.getElementById('hours').value=20;document.getElementById('roof').value=3500;document.getElementById('budgetInput').value=650000;calculateMatcher(true);setSaveStatus('Sample profile loaded ✓');
+});
+document.querySelectorAll('.field input[type=number]').forEach(el=>el.addEventListener('blur',()=>{
+ if(el.value!==''&&Number(el.value)<0)el.value=0;
+ if(el.max!==''&&Number(el.value)>Number(el.max))el.value=el.max;
+ if(el.min!==''&&Number(el.value)<Number(el.min))el.value=el.min;
+ el.dispatchEvent(new Event('input',{bubbles:true}));
+}));
+
+applyLang();
+toggleBatteryFields();calculateIndustrialSolar();
+calculateAudit();calculateCarbon();loadSyntheticLoad();buildActionPlan();assessBuildingSuitability();
+</script>
+</body>
+</html>
